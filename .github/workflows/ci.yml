@@ -23,6 +23,7 @@ jobs:
 
       - name: Casks exist (incl. skipped in CI)
         run: |
+          brew update
           grep -oE '^\s*cask "[^"]+"' Brewfile | cut -d'"' -f2 | xargs brew info --cask >/dev/null
 
       - name: Lint scripts
