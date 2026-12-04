@@ -103,11 +103,11 @@
       "sourceUrl": "https://github.com/playful-design/router.git",
       "skillPath": "skills/break-ui/SKILL.md"
     },
-    "building-with-llms": {
+    "building-with-ai-agents": {
       "source": "refoundai/lenny-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/refoundai/lenny-skills.git",
-      "skillPath": "skills/building-with-llms/SKILL.md"
+      "skillPath": "skills/building-with-ai-agents/SKILL.md"
     },
     "color": {
       "source": "playful-design/router",
