@@ -10,7 +10,7 @@ alias rdb="bin/rails db:drop db:create db:migrate db:seed"
 
 app() { open -a "$1"; }
 web() { open "https://www.$1"; }
-c() { open "${1:-.}" -a Cursor; }
+c() { cursor "${1:-.}"; }
 v() { open "${1:-.}" -a "Visual Studio Code"; }
 goto() { cd ~/src/$1; }
 killserver() { kill -9 $(lsof -ti:$1); }
