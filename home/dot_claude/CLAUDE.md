@@ -85,15 +85,20 @@ sf (Skill tool, `sf:` prefix): costly (3-model panels per slice), so suggest the
 
 Load without asking when the request matches; say in one line which you loaded. One skill per job, not several overlapping ones.
 
-- A repo's own design system beats every style skill. In Fyxer web-app: `thread-design-system`, existing components, Storybook MCP. Never apply taste/aesthetic skills (`design-taste-frontend`, `high-end-visual-design`, `minimalist-ui`, `industrial-brutalist-ui`, `gpt-taste`, `frontend-design`) to an app that has one, unless I ask; they're for greenfield pages and personal projects.
+- A repo's own design system beats every style skill. In Fyxer web-app: `thread-design-system`, existing components, Storybook MCP. Never apply taste/aesthetic skills (`design-taste-frontend`, `high-end-visual-design`, `minimalist-ui`, `industrial-brutalist-ui`, `gpt-taste`, `frontend-design`, `baseline-ui`) to an app that has one, unless I ask; they're for greenfield pages and personal projects.
 - Polish details (spacing, hover, shadows, focus) on existing UI → `emil-design-eng`
+- Review a UI surface and write fix plans for another agent → `improve-ui` (whole-codebase review → `improve`)
+- Write a DESIGN.md for a product → `create-design-md`; copy the style of a site, image or app → `extract-taste`
 - Stress-test a component with worst-case data → `break-ui`
 - New animation → `animate` (it decides whether to animate at all); Motion/framer-motion API questions → `motion`
 - Drag, swipe, sheets, springs → `apple-design`
-- Janky or dropped frames → `animation-performance`; feels off but not slow → `debug-animation`
+- Janky or dropped frames → `animation-performance`, not `fixing-motion-performance`; feels off but not slow → `debug-animation`
 - Review motion in a diff → `review-animations`; audit a whole app → `improve-animations`; "too much animation" → `remove-animations`; "what could animate" → `find-animation-opportunities`
-- Reduced motion → `animation-accessibility`; a11y audit → `accessibility`; markup → `semantic-html`
+- Reduced motion → `animation-accessibility`; a11y audit → `accessibility`, not `fixing-accessibility`; markup → `semantic-html`
+- Page titles, meta tags, Open Graph, JSON-LD → `fixing-metadata`
 - Fake product UI for illustrations, onboarding, feature announcements, empty states, marketing → `stageshow`, built from the target app's tokens and components, not its own look
+- Product shots of real UI: device mockups → `device-frames`; photo look → `photographing-software`; launch video → `filming-software`
+- Skip `ui-skills-root`: this list does its routing
 - Choosing a library → `pick-ui-library`, but prefer what the repo already depends on
 - Phone feel for a web app → `mobile-native`
 
