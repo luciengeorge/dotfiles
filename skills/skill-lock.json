@@ -79,6 +79,12 @@
       "sourceUrl": "https://github.com/playful-design/router.git",
       "skillPath": "skills/avatar/SKILL.md"
     },
+    "baseline-ui": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
+      "skillPath": "skills/baseline-ui/SKILL.md"
+    },
     "blank-page": {
       "source": "playful-design/router",
       "sourceType": "github",
@@ -115,11 +121,29 @@
       "sourceUrl": "https://github.com/playful-design/router.git",
       "skillPath": "skills/color/SKILL.md"
     },
+    "component-canvas": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
+      "skillPath": "skills/component-canvas/SKILL.md"
+    },
     "copy": {
       "source": "playful-design/router",
       "sourceType": "github",
       "sourceUrl": "https://github.com/playful-design/router.git",
       "skillPath": "skills/copy/SKILL.md"
+    },
+    "create-canvas": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
+      "skillPath": "skills/create-canvas/SKILL.md"
+    },
+    "create-design-md": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
+      "skillPath": "skills/create-design-md/SKILL.md"
     },
     "create-payment-credential": {
       "source": "stripe/link-cli",
@@ -151,6 +175,12 @@
       "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
       "skillPath": "skills/taste-skill/SKILL.md"
     },
+    "device-frames": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
+      "skillPath": "skills/device-frames/SKILL.md"
+    },
     "dubbing": {
       "source": "elevenlabs/skills",
       "sourceType": "github",
@@ -169,11 +199,23 @@
       "sourceUrl": "https://github.com/playful-design/router.git",
       "skillPath": "skills/emil-design-eng/SKILL.md"
     },
+    "extract-taste": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
+      "skillPath": "skills/extract-taste/SKILL.md"
+    },
     "figma-use": {
       "source": "figma/mcp-server-guide",
       "sourceType": "github",
       "sourceUrl": "https://github.com/figma/mcp-server-guide.git",
       "skillPath": "skills/figma-use/SKILL.md"
+    },
+    "filming-software": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
+      "skillPath": "skills/filming-software/SKILL.md"
     },
     "find-animation-opportunities": {
       "source": "playful-design/router",
@@ -186,6 +228,24 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/skills.git",
       "skillPath": "skills/find-skills/SKILL.md"
+    },
+    "fixing-accessibility": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
+      "skillPath": "skills/fixing-accessibility/SKILL.md"
+    },
+    "fixing-metadata": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
+      "skillPath": "skills/fixing-metadata/SKILL.md"
+    },
+    "fixing-motion-performance": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
+      "skillPath": "skills/fixing-motion-performance/SKILL.md"
     },
     "frames": {
       "source": "playful-design/router",
@@ -252,6 +312,12 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/playful-design/router.git",
       "skillPath": "skills/improve-animations/SKILL.md"
+    },
+    "improve-ui": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
+      "skillPath": "skills/improve-ui/SKILL.md"
     },
     "industrial-brutalist-ui": {
       "source": "Leonxlnx/taste-skill",
@@ -348,6 +414,12 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
       "skillPath": "onboarding/SKILL.md"
+    },
+    "photographing-software": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
+      "skillPath": "skills/photographing-software/SKILL.md"
     },
     "pick-ui-library": {
       "source": "playful-design/router",
@@ -456,6 +528,12 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/schalkneethling/webdev-agent-skills.git",
       "skillPath": "semantic-html/SKILL.md"
+    },
+    "session-reels": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
+      "skillPath": "skills/session-reels/SKILL.md"
     },
     "setup-api-key": {
       "source": "elevenlabs/skills",
@@ -617,6 +695,12 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/ui.git",
       "skillPath": "packages/core/skills/ui-sdk/SKILL.md"
+    },
+    "ui-skills-root": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ibelick/skills.git",
+      "skillPath": "skills/ui-skills-root/SKILL.md"
     },
     "untangle-codebase": {
       "source": "caldoai/skills",
