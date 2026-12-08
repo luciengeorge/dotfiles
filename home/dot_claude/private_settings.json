@@ -1,7 +1,4 @@
 {
-  "env": {
-    "OMC_STATE_DIR": "/Users/lucien/.claude/omc-state"
-  },
   "attribution": {
     "commit": "",
     "pr": ""
@@ -58,10 +55,9 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "node ${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hud/omc-hud.mjs"
+    "command": "input=$(cat); cwd=$(echo \"$input\" | jq -r '.workspace.current_dir'); dir=$(basename \"$cwd\"); printf '\\033[39m%s' \"$dir\"; if git -C \"$cwd\" rev-parse --git-dir >/dev/null 2>&1; then branch=$(git -C \"$cwd\" -c core.useBuiltinFSMonitor=false -c gc.auto=0 symbolic-ref --short HEAD 2>/dev/null || git -C \"$cwd\" rev-parse --short HEAD 2>/dev/null); printf ' \\033[0mon \\033[85m%s' \"$branch\"; ahead=$(git -C \"$cwd\" -c core.useBuiltinFSMonitor=false -c gc.auto=0 rev-list --count @{u}..HEAD 2>/dev/null); behind=$(git -C \"$cwd\" -c core.useBuiltinFSMonitor=false -c gc.auto=0 rev-list --count HEAD..@{u} 2>/dev/null); [ -n \"$behind\" ] && [ \"$behind\" -gt 0 ] && printf ' \\033[220m⇣%s' \"$behind\"; [ -n \"$ahead\" ] && [ \"$ahead\" -gt 0 ] && printf ' \\033[220m⇡%s' \"$ahead\"; staged=$(git -C \"$cwd\" -c core.useBuiltinFSMonitor=false -c gc.auto=0 diff --cached --numstat 2>/dev/null | wc -l | tr -d ' '); [ \"$staged\" -gt 0 ] && printf ' \\033[220m+%s' \"$staged\"; unstaged=$(git -C \"$cwd\" -c core.useBuiltinFSMonitor=false -c gc.auto=0 diff --numstat 2>/dev/null | wc -l | tr -d ' '); [ \"$unstaged\" -gt 0 ] && printf ' \\033[220m!%s' \"$unstaged\"; untracked=$(git -C \"$cwd\" -c core.useBuiltinFSMonitor=false -c gc.auto=0 ls-files --others --exclude-standard 2>/dev/null | wc -l | tr -d ' '); [ \"$untracked\" -gt 0 ] && printf ' \\033[39m?%s' \"$untracked\"; fi; printf '\\033[0m'"
   },
   "enabledPlugins": {
-    "oh-my-claudecode@omc": true,
     "cc-plugin-you-should-know@builtin": true,
     "openseo@openseo": true,
     "incident-io@claude-plugins-official": true,
@@ -87,12 +83,6 @@
       "source": {
         "source": "github",
         "repo": "paper-design/agent-plugins"
-      }
-    },
-    "omc": {
-      "source": {
-        "source": "git",
-        "url": "https://github.com/Yeachan-Heo/oh-my-claudecode.git"
       }
     },
     "cloudflare": {
@@ -136,7 +126,7 @@
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "high",
-      "autoCompactWindow": 200000
+      "autoCompactWindow": "auto"
     }
   },
   "pluginConfigs": {

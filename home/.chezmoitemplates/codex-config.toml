@@ -17,7 +17,6 @@ inherit = "core"
 
 [shell_environment_policy.set]
 CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS = "1"
-OMC_STATE_DIR = "{{ .chezmoi.homeDir }}/.claude/omc-state"
 
 [mcp_servers.context7]
 command = "npx"

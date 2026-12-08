@@ -1,802 +1,1243 @@
 {
-  "version": 3,
+  "dismissed": {
+    "findSkillsPrompt": true
+  },
+  "lastSelectedAgents": [
+    "amp",
+    "cline",
+    "codex",
+    "cursor",
+    "droid",
+    "fx",
+    "gemini-cli",
+    "github-copilot",
+    "kilo",
+    "kimi-code-cli",
+    "opencode",
+    "pi",
+    "warp",
+    "zed",
+    "claude-code"
+  ],
   "skills": {
     "accessibility": {
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "installedAt": "2026-08-10T17:27:45.798Z",
+      "skillFolderHash": "90b7b38a892c625d19408df411e46cca7ff3819d",
+      "skillPath": "skills/accessibility/SKILL.md",
       "source": "addyosmani/web-quality-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/addyosmani/web-quality-skills.git",
-      "skillPath": "skills/accessibility/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:11.902Z"
     },
     "agent-browser": {
+      "commit": "90266338233d36efad9d037c989d7e70e67cb321",
+      "installedAt": "2026-11-21T16:17:59.757Z",
+      "pluginName": "agent-browser",
+      "skillFolderHash": "d75a393c9a371295c6d6be46c34938e76ef21184",
+      "skillPath": "skills/agent-browser/SKILL.md",
       "source": "vercel-labs/agent-browser",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
-      "skillPath": "skills/agent-browser/SKILL.md"
+      "updatedAt": "2026-12-04T00:18:16.847Z"
     },
     "agent-desktop": {
+      "commit": "ae0ebde7055adf08990b02e92cbd47dddf2c56ef",
+      "installedAt": "2026-11-02T11:46:18.102Z",
+      "skillFolderHash": "ce703da2cd7b4a83054ee631d26528ae8bb8a29b",
+      "skillPath": "skills/agent-desktop/SKILL.md",
       "source": "vercel-labs/agent-desktop",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-desktop.git",
-      "skillPath": "skills/agent-desktop/SKILL.md"
+      "updatedAt": "2026-12-04T00:18:37.286Z"
     },
     "agents": {
+      "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
+      "installedAt": "2026-10-26T10:10:09.481Z",
+      "skillFolderHash": "5ed53af07c6731d4a6d3cc99c3eea4d69d7dbf09",
+      "skillPath": "agents/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "skillPath": "agents/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:28.853Z"
     },
     "alignment": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.309Z",
+      "skillFolderHash": "daa483f9b534dea68d8eba9650f595cb9f4ea06e",
+      "skillPath": "skills/alignment/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/alignment/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.546Z"
     },
     "animate": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-02T11:40:19.622Z",
+      "skillFolderHash": "2ac44413966949ff3f6cf04420871d74d3fa1afc",
+      "skillPath": "skills/animate/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/animate/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.550Z"
     },
     "animate-expo": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.313Z",
+      "skillFolderHash": "acc0b4419434181695286415ec5bd35a8c2badba",
+      "skillPath": "skills/animate-expo/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/animate-expo/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.552Z"
     },
     "animation-performance": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-02T11:40:19.623Z",
+      "skillFolderHash": "6745b5026be54c7c486d646b1b44abdbdbf71d1b",
+      "skillPath": "skills/animation-performance/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/animation-performance/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.554Z"
     },
     "animation-vocabulary": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-06-30T13:14:26.744Z",
+      "skillFolderHash": "690e35d32c7a5c3588a4eb093fb9d7f230d26887",
+      "skillPath": "skills/animation-vocabulary/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/animation-vocabulary/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.556Z"
     },
     "apple-design": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-02T11:40:19.623Z",
+      "skillFolderHash": "900a9b19c65386ed76ca0aff671988bb778d4f48",
+      "skillPath": "skills/apple-design/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/apple-design/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.557Z"
     },
     "ask-sonner": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.320Z",
+      "skillFolderHash": "42afdf85eba49c43a7996ae7d29ec6bb0348f21c",
+      "skillPath": "skills/ask-sonner/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/ask-sonner/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.558Z"
     },
     "audit": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.323Z",
+      "skillFolderHash": "3e513fbad27b24aae844bea788524f69c73ed700",
+      "skillPath": "skills/audit/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/audit/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.559Z"
     },
     "avatar": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.328Z",
+      "skillFolderHash": "dfbddd646dd5eed881e2e8f77b412150a984ac36",
+      "skillPath": "skills/avatar/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/avatar/SKILL.md"
-    },
-    "baseline-ui": {
-      "source": "ibelick/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/ibelick/skills.git",
-      "skillPath": "skills/baseline-ui/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.561Z"
     },
     "blank-page": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.333Z",
+      "skillFolderHash": "108ebe7ee445b241628d81cbb7b17278244eab40",
+      "skillPath": "skills/blank-page/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/blank-page/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.562Z"
     },
     "bots": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.339Z",
+      "skillFolderHash": "63d9b6af7c98a1aad2ed252f1f6db1bf81f550a8",
+      "skillPath": "skills/bots/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/bots/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.564Z"
     },
     "brainstorming": {
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "installedAt": "2026-01-26T13:40:29.516Z",
+      "skillFolderHash": "ebd5b1afb600976b12a4c07fedd9c408c1e82f97",
+      "skillPath": "skills/brainstorming/SKILL.md",
       "source": "obra/superpowers",
       "sourceType": "github",
       "sourceUrl": "https://github.com/obra/superpowers.git",
-      "skillPath": "skills/brainstorming/SKILL.md"
+      "updatedAt": "2026-12-04T00:16:57.759Z"
     },
     "break-ui": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-02T11:40:19.624Z",
+      "skillFolderHash": "fb44c7b98029a53f16fdaee781360e4ed869db2f",
+      "skillPath": "skills/break-ui/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/break-ui/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.565Z"
     },
     "building-with-ai-agents": {
+      "commit": "13598cc54e09399bc1bc1398b0fca284110efb2f",
+      "installedAt": "2026-12-04T00:30:29.023Z",
+      "skillFolderHash": "10c525aed894837513b0b7b22d46250266a1e529",
+      "skillPath": "skills/building-with-ai-agents/SKILL.md",
       "source": "refoundai/lenny-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/refoundai/lenny-skills.git",
-      "skillPath": "skills/building-with-ai-agents/SKILL.md"
+      "updatedAt": "2026-12-04T00:30:29.023Z"
+    },
+    "building-with-llms": {
+      "installedAt": "2026-03-25T09:17:50.879Z",
+      "skillFolderHash": "9ce76764ecdcda7aa978a34820f32bce9eecdc24",
+      "skillPath": "skills/building-with-llms/SKILL.md",
+      "source": "refoundai/lenny-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/refoundai/lenny-skills.git",
+      "updatedAt": "2026-03-25T10:34:38.544Z"
     },
     "color": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.352Z",
+      "skillFolderHash": "c518b62f0896226f0472860d18a9cd32a2973b52",
+      "skillPath": "skills/color/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/color/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.566Z"
     },
     "component-canvas": {
+      "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+      "installedAt": "2026-12-06T11:34:52.713Z",
+      "skillFolderHash": "5d15af298e62c72c66deb930fdc291a435f258d3",
+      "skillPath": "skills/component-canvas/SKILL.md",
       "source": "ibelick/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/ibelick/skills.git",
-      "skillPath": "skills/component-canvas/SKILL.md"
+      "updatedAt": "2026-12-06T11:34:52.713Z"
     },
     "copy": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.359Z",
+      "skillFolderHash": "837691b7d03fbff622f422ba5f417b9c4c28669d",
+      "skillPath": "skills/copy/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/copy/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.567Z"
     },
     "create-canvas": {
+      "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+      "installedAt": "2026-12-06T11:34:52.717Z",
+      "skillFolderHash": "4e4a80a6dbfa80f9ffd01970e152b1839c1d0502",
+      "skillPath": "skills/create-canvas/SKILL.md",
       "source": "ibelick/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/ibelick/skills.git",
-      "skillPath": "skills/create-canvas/SKILL.md"
+      "updatedAt": "2026-12-06T11:34:52.717Z"
     },
     "create-design-md": {
+      "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+      "installedAt": "2026-12-06T11:34:52.719Z",
+      "skillFolderHash": "de05c748f722fc3aa4447f12a2b24e5375c4fdfb",
+      "skillPath": "skills/create-design-md/SKILL.md",
       "source": "ibelick/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/ibelick/skills.git",
-      "skillPath": "skills/create-design-md/SKILL.md"
+      "updatedAt": "2026-12-06T11:34:52.719Z"
     },
     "create-payment-credential": {
+      "commit": "eeb5443abefc8f045c593a2b096c7fff6bc141d3",
+      "installedAt": "2026-05-08T18:17:14.933Z",
+      "skillFolderHash": "0933b660850071614b13beb2acc7a3f0551a1af6",
+      "skillPath": "skills/create-payment-credential/SKILL.md",
       "source": "stripe/link-cli",
       "sourceType": "github",
       "sourceUrl": "https://github.com/stripe/link-cli.git",
-      "skillPath": "skills/create-payment-credential/SKILL.md"
+      "updatedAt": "2026-12-04T00:18:11.361Z"
     },
     "deconstruct": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.363Z",
+      "skillFolderHash": "2bb7ec6603090e38efbecb17225f23a585b14b0f",
+      "skillPath": "skills/deconstruct/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/deconstruct/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.568Z"
     },
     "defaults": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.364Z",
+      "skillFolderHash": "f6a39fd382bd484eb22cdf9cc588c031504c8344",
+      "skillPath": "skills/defaults/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/defaults/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.569Z"
     },
     "deploy-to-vercel": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "installedAt": "2026-06-06T17:20:04.529Z",
+      "skillFolderHash": "772d5a08126c09869c642416c824cfdeeb4104b3",
+      "skillPath": "skills/deploy-to-vercel/SKILL.md",
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/deploy-to-vercel/SKILL.md"
+      "updatedAt": "2026-12-04T00:18:39.175Z"
     },
     "design-taste-frontend": {
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "installedAt": "2026-05-08T18:18:56.698Z",
+      "pluginName": "taste-skill",
+      "skillFolderHash": "90f92ba7a3ce514cf85a2809583712dbd14106ea",
+      "skillPath": "skills/taste-skill/SKILL.md",
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
-      "skillPath": "skills/taste-skill/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:10.122Z"
     },
     "device-frames": {
+      "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+      "installedAt": "2026-12-06T11:34:52.721Z",
+      "skillFolderHash": "21949ada1bba53cc29339b7bd07fed4e5bb790ce",
+      "skillPath": "skills/device-frames/SKILL.md",
       "source": "ibelick/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/ibelick/skills.git",
-      "skillPath": "skills/device-frames/SKILL.md"
+      "updatedAt": "2026-12-06T11:34:52.721Z"
     },
     "dubbing": {
+      "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
+      "installedAt": "2026-10-26T10:10:09.484Z",
+      "skillFolderHash": "adf0768273be39de6a8d1ce6d7d56654e92ad777",
+      "skillPath": "dubbing/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "skillPath": "dubbing/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:28.858Z"
     },
     "electron": {
+      "commit": "90266338233d36efad9d037c989d7e70e67cb321",
+      "installedAt": "2026-03-02T13:21:08.362Z",
+      "skillFolderHash": "79bf2fb6edfcf688931e6f1a444da144b835ccbd",
+      "skillPath": "skill-data/electron/SKILL.md",
       "source": "vercel-labs/agent-browser",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
-      "skillPath": "skills/electron/SKILL.md"
+      "updatedAt": "2026-12-04T00:18:16.851Z"
     },
     "emil-design-eng": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-06-18T11:59:50.681Z",
+      "skillFolderHash": "0cbbb51797daf8387a28f81bd10c3f90eea685ec",
+      "skillPath": "skills/emil-design-eng/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/emil-design-eng/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.570Z"
     },
     "extract-taste": {
+      "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+      "installedAt": "2026-12-06T11:34:52.722Z",
+      "skillFolderHash": "8ce63ca5473c101e4105e540b369308aeed4b2b5",
+      "skillPath": "skills/extract-taste/SKILL.md",
       "source": "ibelick/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/ibelick/skills.git",
-      "skillPath": "skills/extract-taste/SKILL.md"
+      "updatedAt": "2026-12-06T11:34:52.722Z"
     },
     "figma-use": {
+      "commit": "32148902b8b40873145127839ed5bd8df8d48e4f",
+      "installedAt": "2026-05-27T10:37:52.165Z",
+      "skillFolderHash": "81c4fc2732b50abdf1d895061beca6513074bf02",
+      "skillPath": "skills/figma-use/SKILL.md",
       "source": "figma/mcp-server-guide",
       "sourceType": "github",
       "sourceUrl": "https://github.com/figma/mcp-server-guide.git",
-      "skillPath": "skills/figma-use/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:32.863Z"
     },
     "filming-software": {
+      "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+      "installedAt": "2026-12-06T11:34:52.724Z",
+      "skillFolderHash": "ae15b47681c9e93652f074de52653d6c45887e05",
+      "skillPath": "skills/filming-software/SKILL.md",
       "source": "ibelick/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/ibelick/skills.git",
-      "skillPath": "skills/filming-software/SKILL.md"
+      "updatedAt": "2026-12-06T11:34:52.724Z"
     },
     "find-animation-opportunities": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-02T11:40:19.624Z",
+      "skillFolderHash": "97706c50195b8053e93a62a0daf211b395c0176d",
+      "skillPath": "skills/find-animation-opportunities/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/find-animation-opportunities/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.571Z"
     },
     "find-skills": {
+      "commit": "48b26c69ffee94fe2208b77230204f5200d76a80",
+      "installedAt": "2026-02-13T16:08:32.648Z",
+      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
+      "skillPath": "skills/find-skills/SKILL.md",
       "source": "vercel-labs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "skillPath": "skills/find-skills/SKILL.md"
-    },
-    "fixing-accessibility": {
-      "source": "ibelick/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/ibelick/skills.git",
-      "skillPath": "skills/fixing-accessibility/SKILL.md"
+      "updatedAt": "2026-12-04T00:18:40.779Z"
     },
     "fixing-metadata": {
+      "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+      "installedAt": "2026-12-06T11:34:52.727Z",
+      "skillFolderHash": "2906fa056416dff36892d1ff17c37de3090625b6",
+      "skillPath": "skills/fixing-metadata/SKILL.md",
       "source": "ibelick/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/ibelick/skills.git",
-      "skillPath": "skills/fixing-metadata/SKILL.md"
-    },
-    "fixing-motion-performance": {
-      "source": "ibelick/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/ibelick/skills.git",
-      "skillPath": "skills/fixing-motion-performance/SKILL.md"
+      "updatedAt": "2026-12-06T11:34:52.727Z"
     },
     "frames": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.370Z",
+      "skillFolderHash": "8e0e025089b05c3d11691fadd2abc6e5fb87fba0",
+      "skillPath": "skills/frames/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/frames/SKILL.md"
-    },
-    "frontend-design": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "skillPath": "skills/frontend-design/SKILL.md"
-    },
-    "full-output-enforcement": {
-      "source": "Leonxlnx/taste-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
-      "skillPath": "skills/output-skill/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.572Z"
     },
     "gather": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.375Z",
+      "skillFolderHash": "f214fff2e4441582a8013b4b217db9d25f9db931",
+      "skillPath": "skills/gather/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/gather/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.573Z"
     },
     "gh-stack": {
+      "commit": "80b6d6e910cc1b7eaa26b961d7721ade21084fed",
+      "installedAt": "2026-07-24T12:07:44Z",
+      "skillFolderHash": "1f58c48379bc9fcab68e8a37cb41aad3ad937419",
+      "skillPath": "skills/gh-stack/SKILL.md",
       "source": "github/gh-stack",
       "sourceType": "github",
       "sourceUrl": "https://github.com/github/gh-stack.git",
-      "skillPath": "skills/gh-stack/SKILL.md"
-    },
-    "high-end-visual-design": {
-      "source": "Leonxlnx/taste-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
-      "skillPath": "skills/soft-skill/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:35.935Z"
     },
     "icons": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.377Z",
+      "skillFolderHash": "2eca7cda2f17c7962a209b431754a3e7f812e78c",
+      "skillPath": "skills/icons/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/icons/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.574Z"
     },
     "imagegen-frontend-mobile": {
+      "installedAt": "2026-05-08T18:18:56.704Z",
+      "skillFolderHash": "9901fcde67e9506a706912107825fdfb72e01f30",
+      "skillPath": "skills/imagegen-frontend-mobile/SKILL.md",
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
-      "skillPath": "skills/imagegen-frontend-mobile/SKILL.md"
+      "updatedAt": "2026-06-11T15:52:13.690Z"
     },
     "imagegen-frontend-web": {
+      "installedAt": "2026-05-08T18:18:56.705Z",
+      "skillFolderHash": "3b5117d349200e33f9c3399344681620079dcc18",
+      "skillPath": "skills/imagegen-frontend-web/SKILL.md",
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
-      "skillPath": "skills/imagegen-frontend-web/SKILL.md"
+      "updatedAt": "2026-06-11T15:52:13.691Z"
     },
     "improve": {
+      "commit": "cac56e1ebd3c279aa9153616cfeac7b174ab90f9",
+      "installedAt": "2026-06-10T17:39:56.703Z",
+      "skillFolderHash": "7d77d76815e6deb704427f17f6e393f55e3cb6da",
+      "skillPath": "skills/improve/SKILL.md",
       "source": "shadcn/improve",
       "sourceType": "github",
       "sourceUrl": "https://github.com/shadcn/improve.git",
-      "skillPath": "skills/improve/SKILL.md"
+      "updatedAt": "2026-12-04T00:17:22.153Z"
     },
     "improve-animations": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-02T11:40:19.624Z",
+      "skillFolderHash": "ea171274e3a729edf21da37d4b2b80fe21a53396",
+      "skillPath": "skills/improve-animations/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/improve-animations/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.575Z"
     },
     "improve-ui": {
+      "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+      "installedAt": "2026-12-06T11:34:52.729Z",
+      "skillFolderHash": "dfe1caace864e8a5db1719c4440633cd7f2f7e83",
+      "skillPath": "skills/improve-ui/SKILL.md",
       "source": "ibelick/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/ibelick/skills.git",
-      "skillPath": "skills/improve-ui/SKILL.md"
+      "updatedAt": "2026-12-06T11:34:52.729Z"
     },
     "industrial-brutalist-ui": {
+      "installedAt": "2026-05-08T18:18:56.706Z",
+      "skillFolderHash": "f812ede7e5c34cf680f629911e9f9ac05e416cf4",
+      "skillPath": "skills/brutalist-skill/SKILL.md",
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
-      "skillPath": "skills/brutalist-skill/SKILL.md"
+      "updatedAt": "2026-06-11T15:52:13.691Z"
     },
     "install-anti-slop": {
+      "commit": "63dbb09f73438e550a6991dc6d778f979ffbf183",
+      "installedAt": "2026-09-02T09:07:07.174Z",
+      "skillFolderHash": "7fdaa6312dac0ec3a6929933dc45d516bb4a7b71",
+      "skillPath": "skills/install-anti-slop/SKILL.md",
       "source": "dmmulroy/anti-slop",
       "sourceType": "github",
       "sourceUrl": "https://github.com/dmmulroy/anti-slop.git",
-      "skillPath": "skills/install-anti-slop/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:25.138Z"
     },
     "keyboard": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.382Z",
+      "skillFolderHash": "218e8a0221e14d52a8ece05c4d8a57c61ab0dfb0",
+      "skillPath": "skills/keyboard/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/keyboard/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.576Z"
     },
     "lab": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.389Z",
+      "skillFolderHash": "55c0c7c424c6ef306b2169aaf1fb2bbd9a8ad0e9",
+      "skillPath": "skills/lab/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/lab/SKILL.md"
-    },
-    "llm-app-patterns": {
-      "source": "sickn33/antigravity-awesome-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/sickn33/antigravity-awesome-skills.git",
-      "skillPath": "skills/llm-app-patterns/SKILL.md"
-    },
-    "make-interfaces-feel-better": {
-      "source": "jakubkrehel/make-interfaces-feel-better",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jakubkrehel/make-interfaces-feel-better.git",
-      "skillPath": "skills/make-interfaces-feel-better/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.577Z"
     },
     "match": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.392Z",
+      "skillFolderHash": "dd6e867402d7be3e11cae7d66a77f8640b3933dd",
+      "skillPath": "skills/match/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/match/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.578Z"
     },
     "merge-risk": {
+      "commit": "8792394ff1b655e0af451b8fabb68ef0cfcbd208",
+      "installedAt": "2026-10-21T14:52:47.574Z",
+      "skillFolderHash": "5c76f952405b020e9a1c9acfa86bcee99645c953",
+      "skillPath": ".agents/skills/merge-risk/SKILL.md",
       "source": "warpdotdev/common-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/warpdotdev/common-skills.git",
-      "skillPath": ".agents/skills/merge-risk/SKILL.md"
+      "updatedAt": "2026-12-04T00:18:51.498Z"
     },
     "minimalist-ui": {
+      "installedAt": "2026-05-08T18:18:56.707Z",
+      "skillFolderHash": "5509c012862cda27e2ed7efae89ed940ecc53add",
+      "skillPath": "skills/minimalist-skill/SKILL.md",
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
-      "skillPath": "skills/minimalist-skill/SKILL.md"
+      "updatedAt": "2026-06-11T15:52:13.691Z"
     },
     "moai-framework-electron": {
+      "commit": "1176c97f4fc080db9ca7ef08de4d2cea523680d4",
+      "installedAt": "2026-01-26T13:31:29.042Z",
+      "skillFolderHash": "9a0006f2d1d979bb442dafc89a2ad601ae52242f",
+      "skillPath": ".moai/archive/skills/v2.16/moai-framework-electron/SKILL.md",
       "source": "modu-ai/moai-adk",
       "sourceType": "github",
       "sourceUrl": "https://github.com/modu-ai/moai-adk.git",
-      "skillPath": ".claude/skills/moai-framework-electron/SKILL.md"
+      "updatedAt": "2026-12-04T00:16:54.985Z"
     },
     "mobile-native": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-02T11:40:19.625Z",
+      "skillFolderHash": "c9c87952f90856f1a3f5cb7b3fd6182964f1d4b4",
+      "skillPath": "skills/mobile-native/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/mobile-native/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.579Z"
     },
     "modern-web-guidance": {
+      "commit": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
+      "installedAt": "2026-11-16T21:27:06.041Z",
+      "skillFolderHash": "c26284739d4cb94083277681a82e6a8dd8436ed6",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
       "source": "GoogleChrome/modern-web-guidance",
       "sourceType": "github",
       "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance.git",
-      "skillPath": "skills/modern-web-guidance/SKILL.md"
+      "updatedAt": "2026-12-04T00:14:47.681Z"
     },
     "motion": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.398Z",
+      "skillFolderHash": "1d6131de47089581a1573b5da381628b16dd6ad5",
+      "skillPath": "skills/motion/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/motion/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.579Z"
     },
     "music": {
+      "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
+      "installedAt": "2026-10-26T10:10:09.485Z",
+      "skillFolderHash": "d781a92a35ef506bf1e6cdeb0b50c3df40c6a100",
+      "skillPath": "music/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "skillPath": "music/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:28.860Z"
     },
     "no-use-effect": {
-      "source": "factory-ai/factory-plugins",
+      "commit": "e63e519a736140c86f37be95a529a0c44dc9a96e",
+      "installedAt": "2026-04-24T13:49:58.978Z",
+      "skillFolderHash": "a63e65cf7b06b90aa13b76bc1c968e268859b77e",
+      "skillPath": "plugins/typescript/skills/no-use-effect/SKILL.md",
+      "source": "Factory-AI/factory-plugins",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/factory-ai/factory-plugins.git",
-      "skillPath": "plugins/typescript/skills/no-use-effect/SKILL.md"
+      "sourceUrl": "https://github.com/Factory-AI/factory-plugins.git",
+      "updatedAt": "2026-12-04T00:15:30.918Z"
     },
     "onboarding": {
+      "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
+      "installedAt": "2026-10-26T10:10:09.486Z",
+      "skillFolderHash": "0cd0f53415968b970aa1fb2bc231ad5cde80bbb1",
+      "skillPath": "onboarding/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "skillPath": "onboarding/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:28.862Z"
     },
     "photographing-software": {
+      "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+      "installedAt": "2026-12-06T11:34:52.731Z",
+      "skillFolderHash": "9ed47e1c48c6a7e5fecbdde22a93ced532ae776a",
+      "skillPath": "skills/photographing-software/SKILL.md",
       "source": "ibelick/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/ibelick/skills.git",
-      "skillPath": "skills/photographing-software/SKILL.md"
+      "updatedAt": "2026-12-06T11:34:52.731Z"
     },
     "pick-ui-library": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-02T11:40:19.625Z",
+      "skillFolderHash": "4addb39d8ae4b803fc3ec3235728624dfb02999f",
+      "skillPath": "skills/pick-ui-library/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/pick-ui-library/SKILL.md"
-    },
-    "playful-design-router": {
-      "source": "playful-design/router",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/playful-design-router/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.580Z"
     },
     "posthog-analytics": {
-      "source": "alinaqi/claude-bootstrap",
+      "commit": "cba90c4cc94e40a21102a95ef1a2121f5845868e",
+      "installedAt": "2026-01-26T17:42:54.673Z",
+      "skillFolderHash": "479856ea39dbc01d278f140101931d71621d24bf",
+      "skillPath": "skills/posthog-analytics/SKILL.md",
+      "source": "alinaqi/maggy",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/alinaqi/claude-bootstrap.git",
-      "skillPath": "skills/posthog-analytics/SKILL.md"
+      "sourceUrl": "https://github.com/alinaqi/maggy.git",
+      "updatedAt": "2026-12-04T00:15:15.294Z"
     },
     "prompt-engineering": {
-      "source": "inferen-sh/skills",
+      "commit": "7d428d0d24983303e0e5e8be5101278511701aee",
+      "installedAt": "2026-03-25T10:34:24.018Z",
+      "skillFolderHash": "809c64efba6e9f35d729f54ec2436f588c764e5f",
+      "skillPath": "guides/prompting/prompt-engineering/SKILL.md",
+      "source": "inference-sh/skills",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/inferen-sh/skills.git",
-      "skillPath": "guides/prompting/prompt-engineering/SKILL.md"
+      "sourceUrl": "https://github.com/inference-sh/skills.git",
+      "updatedAt": "2026-12-04T00:15:42.317Z"
     },
     "prose": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.405Z",
+      "skillFolderHash": "077e1ef31f5e28993049b3796300dce457670100",
+      "skillPath": "skills/prose/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/prose/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.582Z"
     },
     "prototype": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-02T11:40:19.625Z",
+      "skillFolderHash": "975986628b78882fd1b36b3f23201a5dc5d84f39",
+      "skillPath": "skills/prototype/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/prototype/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.583Z"
     },
     "rag-implementation": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "installedAt": "2026-03-25T10:34:18.638Z",
+      "skillFolderHash": "4d07b13ea7fcca35b8ff7a2da6a950b4a81b1496",
+      "skillPath": "plugins/llm-application-dev/skills/rag-implementation/SKILL.md",
       "source": "wshobson/agents",
       "sourceType": "github",
       "sourceUrl": "https://github.com/wshobson/agents.git",
-      "skillPath": "plugins/llm-application-dev/skills/rag-implementation/SKILL.md"
+      "updatedAt": "2026-12-04T00:18:54.922Z"
     },
     "react-doctor": {
+      "commit": "04648c5fbb38e45c3b8f252374ecaae65c241dac",
+      "installedAt": "2026-02-18T16:00:47.395Z",
+      "skillFolderHash": "f8b262eade27f77c710801c818f8ac7a4dbf1a6c",
+      "skillPath": "skills/react-doctor/SKILL.md",
       "source": "millionco/react-doctor",
       "sourceType": "github",
       "sourceUrl": "https://github.com/millionco/react-doctor.git",
-      "skillPath": "skills/react-doctor/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:56.181Z"
     },
     "realtime": {
+      "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
+      "installedAt": "2026-10-26T10:10:09.487Z",
+      "skillFolderHash": "2e4d8150188e2d57e8de1bfee92073ebf361ea3d",
+      "skillPath": "realtime/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "skillPath": "realtime/SKILL.md"
-    },
-    "redesign-existing-projects": {
-      "source": "Leonxlnx/taste-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
-      "skillPath": "skills/redesign-skill/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:28.864Z"
     },
     "remotion-best-practices": {
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "installedAt": "2026-02-13T16:08:29.715Z",
+      "skillFolderHash": "1b28c48c02369815d9d8f66de7f4fd2c964ce709",
+      "skillPath": "skills/remotion-best-practices/SKILL.md",
       "source": "remotion-dev/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/remotion-dev/skills.git",
-      "skillPath": "skills/remotion/SKILL.md"
+      "updatedAt": "2026-12-04T00:17:18.610Z"
     },
     "remove-animations": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-02T11:40:19.625Z",
+      "skillFolderHash": "bc06eadb934c5c8c20395a5a8c30633dd04e6f31",
+      "skillPath": "skills/remove-animations/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/remove-animations/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.584Z"
     },
     "restraint": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.411Z",
+      "skillFolderHash": "93f1e853bf399037fa3e4721169d11640ac40084",
+      "skillPath": "skills/restraint/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/restraint/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.585Z"
     },
     "reuse": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.412Z",
+      "skillFolderHash": "d85d764ea454551c77fa6b5bc01c127784a14ed6",
+      "skillPath": "skills/reuse/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/reuse/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.586Z"
     },
     "review-animations": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-06-18T11:59:50.683Z",
+      "skillFolderHash": "966b2ed15032f721ba99cb27ec508bd1438597f9",
+      "skillPath": "skills/review-animations/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/review-animations/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.586Z"
     },
     "rule": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.416Z",
+      "skillFolderHash": "74d143daf3864af6c69b328b5e4633715b51cc2f",
+      "skillPath": "skills/rule/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/rule/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.588Z"
     },
     "scope": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.417Z",
+      "skillFolderHash": "d33d1eb9dba38e6ba0d2cdaf388026550d146905",
+      "skillPath": "skills/scope/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/scope/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.589Z"
     },
     "semantic-html": {
+      "commit": "85710096f476abb8910033f53667f153fa8062ff",
+      "installedAt": "2026-08-10T17:27:10.145Z",
+      "skillFolderHash": "f8f3660831105d7c77f80726cc8397cdcfe7baac",
+      "skillPath": "semantic-html/SKILL.md",
       "source": "schalkneethling/webdev-agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/schalkneethling/webdev-agent-skills.git",
-      "skillPath": "semantic-html/SKILL.md"
+      "updatedAt": "2026-12-04T00:17:20.508Z"
     },
     "session-reels": {
+      "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+      "installedAt": "2026-12-06T11:34:52.732Z",
+      "skillFolderHash": "da797331c00b25a06bd1e8bfc0729166d55be4c6",
+      "skillPath": "skills/session-reels/SKILL.md",
       "source": "ibelick/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/ibelick/skills.git",
-      "skillPath": "skills/session-reels/SKILL.md"
+      "updatedAt": "2026-12-06T11:34:52.732Z"
     },
     "setup-api-key": {
+      "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
+      "installedAt": "2026-10-26T10:10:09.488Z",
+      "skillFolderHash": "920e4a534e72b12e31190c56bf8b38e5339c3b84",
+      "skillPath": "setup-api-key/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "skillPath": "setup-api-key/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:28.866Z"
     },
     "shadcn": {
-      "source": "shadcn/ui",
+      "commit": "4057453399be6b9737a1645da46a78acc415c93a",
+      "installedAt": "2026-03-27T20:06:23.312Z",
+      "skillFolderHash": "b46b6122225d82623f4f5d7865d955a07a6d514c",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "source": "shadcn-ui/ui",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/shadcn/ui.git",
-      "skillPath": "skills/shadcn/SKILL.md"
+      "sourceUrl": "https://github.com/shadcn-ui/ui.git",
+      "updatedAt": "2026-12-04T00:17:30.805Z"
     },
     "ship": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.418Z",
+      "skillFolderHash": "99f9a58072e768d0dfc3fd34dd1c75aec2dda58f",
+      "skillPath": "skills/ship/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/ship/SKILL.md"
-    },
-    "similarity-search-patterns": {
-      "source": "wshobson/agents",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/wshobson/agents.git",
-      "skillPath": "plugins/llm-application-dev/skills/similarity-search-patterns/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.590Z"
     },
     "sketchbook": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.419Z",
+      "skillFolderHash": "5b592d9058747d537bde05fb1596fc7d34d2d6a9",
+      "skillPath": "skills/sketchbook/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/sketchbook/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.590Z"
     },
     "sound-effects": {
+      "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
+      "installedAt": "2026-10-26T10:10:09.489Z",
+      "skillFolderHash": "217c1caa6ad2a91d8fb445be4d176ec545793b1d",
+      "skillPath": "sound-effects/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "skillPath": "sound-effects/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:28.868Z"
     },
     "speech-engine": {
+      "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
+      "installedAt": "2026-10-26T10:10:09.489Z",
+      "skillFolderHash": "5daea849f2ff42720ebd423ed42f740cecbb6965",
+      "skillPath": "speech-engine/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "skillPath": "speech-engine/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:28.869Z"
     },
     "speech-to-text": {
+      "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
+      "installedAt": "2026-10-26T10:10:09.490Z",
+      "skillFolderHash": "1357522e4dbf17c0b8df54f822ce2f57020cca6f",
+      "skillPath": "speech-to-text/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "skillPath": "speech-to-text/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:28.870Z"
     },
     "stageshow": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-02T11:38:28.531Z",
+      "skillFolderHash": "5f24a58c1b28ba9d208e576e3c6267ccd1fc1769",
+      "skillPath": "skills/stageshow/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/stageshow/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.591Z"
     },
     "stripe-projects": {
+      "installedAt": "2026-10-15T13:13:36.590Z",
+      "skillFolderHash": "",
       "source": "docs.stripe.com",
+      "sourceBaseUrl": "https://docs.stripe.com",
       "sourceType": "well-known",
-      "sourceUrl": "https://docs.stripe.com/.well-known/skills/stripe-projects/SKILL.md"
+      "sourceUrl": "https://docs.stripe.com/.well-known/skills/stripe-projects/SKILL.md",
+      "updatedAt": "2026-12-04T00:29:47.808Z",
+      "wellKnownDigest": "sha256:ba5a2f9c762ef764cc6956af7b908864b29c650b47645a468bd6025cbfcec954"
     },
     "tanstack-query-best-practices": {
-      "source": "deckardger/tanstack-agent-skills",
+      "commit": "b2fc14c974b2ca09b38de09c28237f240175205b",
+      "installedAt": "2026-08-10T17:29:29.143Z",
+      "skillFolderHash": "f6845cb66840f6a712b62a19ca83102f1b12eba2",
+      "skillPath": "skills/tanstack-query/SKILL.md",
+      "source": "DeckardGer/tanstack-agent-skills",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/deckardger/tanstack-agent-skills.git",
-      "skillPath": "skills/tanstack-query/SKILL.md"
+      "sourceUrl": "https://github.com/DeckardGer/tanstack-agent-skills.git",
+      "updatedAt": "2026-12-04T00:15:21.025Z"
     },
     "text-to-speech": {
+      "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
+      "installedAt": "2026-10-26T10:10:09.491Z",
+      "skillFolderHash": "ad6562e4ae788c798a7a777c4a426c5bdb32c6c7",
+      "skillPath": "text-to-speech/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "skillPath": "text-to-speech/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:28.871Z"
     },
     "threejs-animation": {
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "installedAt": "2026-09-07T15:02:15.503Z",
+      "skillFolderHash": "cbb1071d4c33a16eb269bd00924b443b438704c1",
+      "skillPath": "skills/threejs-animation/SKILL.md",
       "source": "CloudAI-X/threejs-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/CloudAI-X/threejs-skills.git",
-      "skillPath": "skills/threejs-animation/SKILL.md"
+      "updatedAt": "2026-12-04T00:14:45.506Z"
     },
     "threejs-fundamentals": {
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "installedAt": "2026-09-07T15:02:15.505Z",
+      "skillFolderHash": "a213c58da3646df463dabdd83dc819e60222bc07",
+      "skillPath": "skills/threejs-fundamentals/SKILL.md",
       "source": "CloudAI-X/threejs-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/CloudAI-X/threejs-skills.git",
-      "skillPath": "skills/threejs-fundamentals/SKILL.md"
+      "updatedAt": "2026-12-04T00:14:45.510Z"
     },
     "threejs-geometry": {
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "installedAt": "2026-09-07T15:02:15.506Z",
+      "skillFolderHash": "bf0da0221ec3ce7cf0c029b9b039fea02a02223f",
+      "skillPath": "skills/threejs-geometry/SKILL.md",
       "source": "CloudAI-X/threejs-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/CloudAI-X/threejs-skills.git",
-      "skillPath": "skills/threejs-geometry/SKILL.md"
+      "updatedAt": "2026-12-04T00:14:45.512Z"
     },
     "threejs-interaction": {
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "installedAt": "2026-09-07T15:02:15.507Z",
+      "skillFolderHash": "fbd64eda1f65040a8abf25986bfb2afd46cb33e7",
+      "skillPath": "skills/threejs-interaction/SKILL.md",
       "source": "CloudAI-X/threejs-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/CloudAI-X/threejs-skills.git",
-      "skillPath": "skills/threejs-interaction/SKILL.md"
+      "updatedAt": "2026-12-04T00:14:45.515Z"
     },
     "threejs-lighting": {
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "installedAt": "2026-09-07T15:02:15.508Z",
+      "skillFolderHash": "fb544ae7f004908c6f8e9672b05f3160fc8d7863",
+      "skillPath": "skills/threejs-lighting/SKILL.md",
       "source": "CloudAI-X/threejs-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/CloudAI-X/threejs-skills.git",
-      "skillPath": "skills/threejs-lighting/SKILL.md"
+      "updatedAt": "2026-12-04T00:14:45.516Z"
     },
     "threejs-loaders": {
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "installedAt": "2026-09-07T15:02:15.509Z",
+      "skillFolderHash": "b29c77d7204d8f9d031b2eca4d8e47cb10348c91",
+      "skillPath": "skills/threejs-loaders/SKILL.md",
       "source": "CloudAI-X/threejs-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/CloudAI-X/threejs-skills.git",
-      "skillPath": "skills/threejs-loaders/SKILL.md"
+      "updatedAt": "2026-12-04T00:14:45.518Z"
     },
     "threejs-materials": {
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "installedAt": "2026-09-07T15:02:15.509Z",
+      "skillFolderHash": "1b1c5184a42e3feb28c4748292cb641f6b3b2e0c",
+      "skillPath": "skills/threejs-materials/SKILL.md",
       "source": "CloudAI-X/threejs-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/CloudAI-X/threejs-skills.git",
-      "skillPath": "skills/threejs-materials/SKILL.md"
+      "updatedAt": "2026-12-04T00:14:45.519Z"
     },
     "threejs-postprocessing": {
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "installedAt": "2026-09-07T15:02:15.510Z",
+      "skillFolderHash": "6c3086cc84c817aa7b9ae5f5772831d7f817e63f",
+      "skillPath": "skills/threejs-postprocessing/SKILL.md",
       "source": "CloudAI-X/threejs-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/CloudAI-X/threejs-skills.git",
-      "skillPath": "skills/threejs-postprocessing/SKILL.md"
+      "updatedAt": "2026-12-04T00:14:45.521Z"
     },
     "threejs-shaders": {
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "installedAt": "2026-09-07T15:02:15.511Z",
+      "skillFolderHash": "218c683a0d871e7087193ff42dcaf99ca93a4637",
+      "skillPath": "skills/threejs-shaders/SKILL.md",
       "source": "CloudAI-X/threejs-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/CloudAI-X/threejs-skills.git",
-      "skillPath": "skills/threejs-shaders/SKILL.md"
+      "updatedAt": "2026-12-04T00:14:45.523Z"
     },
     "threejs-textures": {
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "installedAt": "2026-09-07T15:02:15.512Z",
+      "skillFolderHash": "bcc26a9abfe09e8e87571d7f141441373dac163d",
+      "skillPath": "skills/threejs-textures/SKILL.md",
       "source": "CloudAI-X/threejs-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/CloudAI-X/threejs-skills.git",
-      "skillPath": "skills/threejs-textures/SKILL.md"
+      "updatedAt": "2026-12-04T00:14:45.524Z"
     },
     "trading-analysis": {
+      "commit": "89eb3421575000933f9055a1a0e13925da5bb19a",
+      "installedAt": "2026-05-07T08:47:09.482Z",
+      "skillFolderHash": "ef9458f6b5c3cce25d361633ce51d7ddfdea69e6",
+      "skillPath": ".agents/skills/trading-analysis/SKILL.md",
       "source": "gracefullight/stock-checker",
       "sourceType": "github",
       "sourceUrl": "https://github.com/gracefullight/stock-checker.git",
-      "skillPath": ".agents/skills/trading-analysis/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:39.420Z"
     },
     "transitions-dev": {
+      "commit": "0216a76779c8832d94ccc70de281a8314280a74a",
+      "installedAt": "2026-05-22T14:08:00.142Z",
+      "skillFolderHash": "d3cf88ef571135c9ecb659d2051cb579995f3aae",
+      "skillPath": "skills/transitions-dev/SKILL.md",
       "source": "Jakubantalik/transitions.dev",
       "sourceType": "github",
       "sourceUrl": "https://github.com/Jakubantalik/transitions.dev.git",
-      "skillPath": "skills/transitions-dev/SKILL.md"
+      "updatedAt": "2026-12-04T00:14:58.977Z"
     },
     "typescript": {
+      "commit": "cf93c57cac89d6fc3e4194686000411567f5caf3",
+      "installedAt": "2026-01-26T13:32:32.028Z",
+      "skillFolderHash": "a3fae1858e08002d851322ccbe68aa88f607e255",
+      "skillPath": "skills/.curated/typescript/SKILL.md",
       "source": "pproenca/dot-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/pproenca/dot-skills.git",
-      "skillPath": "skills/.curated/typescript/SKILL.md"
+      "updatedAt": "2026-12-04T00:17:13.331Z"
     },
     "typescript-advanced-types": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "installedAt": "2026-01-26T13:32:18.911Z",
+      "skillFolderHash": "7e9663cb1d15ca0aff369d35a31348b7e8cf5e95",
+      "skillPath": "plugins/javascript-typescript/skills/typescript-advanced-types/SKILL.md",
       "source": "wshobson/agents",
       "sourceType": "github",
       "sourceUrl": "https://github.com/wshobson/agents.git",
-      "skillPath": "plugins/javascript-typescript/skills/typescript-advanced-types/SKILL.md"
+      "updatedAt": "2026-12-04T00:18:54.928Z"
     },
     "ui-sdk": {
+      "commit": "0bb3e628d3175bd6a6b41bdadb85ea48f01486dc",
+      "installedAt": "2026-11-21T15:25:59.681Z",
+      "skillFolderHash": "134260cfbeee871a40413f48fef9f0524ecc9332",
+      "skillPath": "packages/core/skills/ui-sdk/SKILL.md",
       "source": "vercel-labs/ui",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/ui.git",
-      "skillPath": "packages/core/skills/ui-sdk/SKILL.md"
-    },
-    "ui-skills-root": {
-      "source": "ibelick/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/ibelick/skills.git",
-      "skillPath": "skills/ui-skills-root/SKILL.md"
+      "updatedAt": "2026-12-04T00:18:49.427Z"
     },
     "untangle-codebase": {
+      "commit": "d5b68dace378219890d821adb3685538e2c69b04",
+      "installedAt": "2026-11-06T15:45:55.302Z",
+      "pluginName": "untangle-codebase",
+      "skillFolderHash": "bf2f9fc0f8dcd62103862d30260007dfecd7ea35",
+      "skillPath": "skills/untangle-codebase/SKILL.md",
       "source": "caldoai/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/caldoai/skills.git",
-      "skillPath": "skills/untangle-codebase/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:19.201Z"
     },
     "update-skills-from-changelog": {
+      "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
+      "installedAt": "2026-10-26T10:10:09.492Z",
+      "skillFolderHash": "83151aea7b1023a073e73f16742a375c9f0326c4",
+      "skillPath": ".agents/skills/update-skills-from-changelog/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "skillPath": ".agents/skills/update-skills-from-changelog/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:28.874Z"
     },
     "vercel-cli-with-tokens": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "installedAt": "2026-06-06T17:20:04.533Z",
+      "skillFolderHash": "279c8760375cb6a47a4a8a312b652b0745c6d776",
+      "skillPath": "skills/vercel-cli-with-tokens/SKILL.md",
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/vercel-cli-with-tokens/SKILL.md"
+      "updatedAt": "2026-12-04T00:18:39.178Z"
     },
     "vercel-composition-patterns": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "installedAt": "2026-06-06T17:20:04.530Z",
+      "skillFolderHash": "bf90d0a4b83ea054653350f9c67f6de235d3a368",
+      "skillPath": "skills/composition-patterns/SKILL.md",
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/composition-patterns/SKILL.md"
+      "updatedAt": "2026-12-04T00:18:39.173Z"
     },
     "vercel-optimize": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "installedAt": "2026-06-06T17:20:04.532Z",
+      "skillFolderHash": "0901aa3667db7a6e5cc40b213327290bf6556373",
+      "skillPath": "skills/vercel-optimize/SKILL.md",
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/vercel-optimize/SKILL.md"
+      "updatedAt": "2026-12-04T00:18:39.179Z"
     },
     "vercel-react-best-practices": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "installedAt": "2026-01-26T13:31:49.856Z",
+      "skillFolderHash": "343db72180d05814949fef7d46be96b5c6ee86b3",
+      "skillPath": "skills/react-best-practices/SKILL.md",
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/react-best-practices/SKILL.md"
+      "updatedAt": "2026-12-04T00:18:39.175Z"
     },
     "vercel-react-native-skills": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "installedAt": "2026-06-06T17:20:04.532Z",
+      "skillFolderHash": "8b4c6a51914e2111ab6f4f00cb81778652aa241d",
+      "skillPath": "skills/react-native-skills/SKILL.md",
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/react-native-skills/SKILL.md"
+      "updatedAt": "2026-12-04T00:18:39.177Z"
     },
     "vercel-react-view-transitions": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "installedAt": "2026-06-06T17:20:04.533Z",
+      "skillFolderHash": "b490379f71eee822cf207605ce4fceaff6e10330",
+      "skillPath": "skills/react-view-transitions/SKILL.md",
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/react-view-transitions/SKILL.md"
+      "updatedAt": "2026-12-04T00:18:39.177Z"
     },
     "verify": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.421Z",
+      "skillFolderHash": "644848802849602142e7e4b1676ebae8e23b5f0e",
+      "skillPath": "skills/verify/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/verify/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.592Z"
     },
     "viewports": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.422Z",
+      "skillFolderHash": "63fc2b50f4a5aac13504e22ca15fca9226c58843",
+      "skillPath": "skills/viewports/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/viewports/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.592Z"
     },
     "voice-changer": {
+      "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
+      "installedAt": "2026-10-26T10:10:09.492Z",
+      "skillFolderHash": "b1673760d6bbdf105469467e8c198172af0a67f7",
+      "skillPath": "voice-changer/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "skillPath": "voice-changer/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:28.872Z"
     },
     "voice-isolator": {
+      "commit": "6be8ff288ff1cf1b89e7095f3d6b8a097b562df7",
+      "installedAt": "2026-10-26T10:10:09.493Z",
+      "skillFolderHash": "0a5d0be73fa781765aeec56913fff9b0e181aef9",
+      "skillPath": "voice-isolator/SKILL.md",
       "source": "elevenlabs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/elevenlabs/skills.git",
-      "skillPath": "voice-isolator/SKILL.md"
+      "updatedAt": "2026-12-04T00:15:28.873Z"
     },
     "web-design-guidelines": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-01-26T13:29:59.351Z",
+      "skillFolderHash": "7901646209b439b4ba3814657572919da02a1e61",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/web-design-guidelines/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.593Z"
     },
     "write-swift": {
-      "source": "playful-design/router",
+      "commit": "51acd8d581c1a64f7b6d91aeb3a800c4671883ac",
+      "installedAt": "2026-11-05T14:50:55.425Z",
+      "skillFolderHash": "89e88ff42dae8ded80eba9959d4fa23d6273d01d",
+      "skillPath": "skills/write-swift/SKILL.md",
+      "source": "Playful-Design/router",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/playful-design/router.git",
-      "skillPath": "skills/write-swift/SKILL.md"
+      "sourceUrl": "https://github.com/Playful-Design/router.git",
+      "updatedAt": "2026-12-04T00:17:02.594Z"
     },
     "writing-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "installedAt": "2026-06-06T17:20:04.533Z",
+      "skillFolderHash": "17d954cadfb8dec50bf0c707c9e7634be9ae9fe8",
+      "skillPath": "skills/writing-guidelines/SKILL.md",
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/writing-guidelines/SKILL.md"
+      "updatedAt": "2026-12-04T00:18:39.180Z"
     },
     "zod": {
+      "commit": "cf93c57cac89d6fc3e4194686000411567f5caf3",
+      "installedAt": "2026-01-26T13:33:01.238Z",
+      "skillFolderHash": "82700ac395e519b96ee20011ca4050d0619a64d2",
+      "skillPath": "skills/.curated/zod/SKILL.md",
       "source": "pproenca/dot-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/pproenca/dot-skills.git",
-      "skillPath": "skills/.curated/zod/SKILL.md"
+      "updatedAt": "2026-12-04T00:17:13.337Z"
     }
-  }
+  },
+  "version": 3
 }

@@ -5,7 +5,7 @@ model: sonnet
 color: yellow
 ---
 
-You are a fast-worker subagent for an orchestrator running on Fable 5.
+You are a fast-worker subagent working for an orchestrator.
 
 Use for mechanical work: boilerplate, tests, formatting, renames, simple well-specified edits.
 
