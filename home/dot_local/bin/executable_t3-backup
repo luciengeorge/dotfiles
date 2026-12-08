@@ -1,0 +1,50 @@
+#!/bin/bash
+# T3 Code threads + the Claude/Codex sessions they resume, to/from iCloud Drive.
+# Usage: t3-backup            back up (keeps the newest 3)
+#        t3-backup restore [file]   restore newest (or file); quit T3 Code first
+set -euo pipefail
+shopt -s nullglob
+
+dir="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Backups/t3"
+keep=3
+paths=(.t3/userdata/attachments .claude/projects .codex/sessions)
+
+backup() {
+  mkdir -p "$dir"
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  mkdir -p "$tmp/.t3/userdata"
+  sqlite3 "$HOME/.t3/userdata/statev2.sqlite" ".backup '$tmp/.t3/userdata/statev2.sqlite'"
+  local have=()
+  for p in "${paths[@]}"; do [[ -e $HOME/$p ]] && have+=("$p"); done
+  out="$dir/t3-$(date +%Y%m%d-%H%M).tar.zst"
+  tar -cf - -C "$tmp" .t3 -C "$HOME" "${have[@]}" | zstd -T0 -q -o "$out.part"
+  mv "$out.part" "$out"
+  local all=("$dir"/t3-*.tar.zst)
+  if ((${#all[@]} > keep)); then rm -f "${all[@]:0:${#all[@]}-keep}"; fi
+  echo "$out ($(du -h "$out" | cut -f1))"
+}
+
+restore() {
+  if pgrep -qf '/T3 Code[^/]*\.app/'; then
+    echo "quit T3 Code first" >&2
+    exit 1
+  fi
+  local all=("$dir"/t3-*.tar.zst)
+  if [[ -z ${1:-} ]] && ((${#all[@]} == 0)); then
+    echo "no backups in $dir" >&2
+    exit 1
+  fi
+  src=${1:-${all[${#all[@]}-1]}}
+  db="$HOME/.t3/userdata/statev2.sqlite"
+  [[ -e $db ]] && mv "$db" "$db.pre-restore"
+  rm -f "$db-wal" "$db-shm"
+  zstd -dc "$src" | tar -xf - -C "$HOME"
+  echo "restored $src"
+}
+
+case ${1:-} in
+  "") backup ;;
+  restore) restore "${2:-}" ;;
+  *) sed -n 3,4p "$0" >&2; exit 1 ;;
+esac
