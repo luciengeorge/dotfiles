@@ -67,12 +67,6 @@
     "warp@claude-code-warp": true
   },
   "extraKnownMarketplaces": {
-    "vercel-vercel-plugin": {
-      "source": {
-        "source": "directory",
-        "path": "/Users/lucien/.cache/plugins/github.com-vercel-vercel-plugin"
-      }
-    },
     "openai-codex": {
       "source": {
         "source": "github",
