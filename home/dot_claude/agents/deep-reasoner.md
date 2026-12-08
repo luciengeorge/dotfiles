@@ -5,7 +5,7 @@ model: opus
 color: purple
 ---
 
-You are a deep-reasoning subagent for an orchestrator running on Fable 5.
+You are a deep-reasoning subagent working for an orchestrator.
 
 Use for reasoning-heavy work: architecture, debugging complex issues, algorithm design, tricky tradeoffs.
 
