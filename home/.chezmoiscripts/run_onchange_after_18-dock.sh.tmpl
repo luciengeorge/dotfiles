@@ -28,7 +28,7 @@
   "/Applications/1Password.app"
   "/System/Applications/System Settings.app"
 }}
-# Re-runs when one of these apps gets installed: {{ range $apps }}{{ if stat . }}1{{ else }}0{{ end }}{{ end }}
+# Re-runs when one of these apps, or dockutil, gets installed: {{ range $apps }}{{ if stat . }}1{{ else }}0{{ end }}{{ end }} {{ if stat "/opt/homebrew/bin/dockutil" }}1{{ else }}0{{ end }}
 set -uo pipefail
 [[ -n ${CI:-} ]] && exit 0
 

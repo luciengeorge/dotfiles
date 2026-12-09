@@ -9,7 +9,10 @@ step "Xcode Command Line Tools"
 xcode-select -p >/dev/null 2>&1 || { xcode-select --install; read -rp "Press enter once Command Line Tools are installed" </dev/tty; }
 clt=$(pkgutil --pkg-info=com.apple.pkg.CLTools_Executables 2>/dev/null | awk '/^version:/ {print $2}' || true)
 macos=$(sw_vers -productVersion)
-if [[ -n $clt && ${clt%%.*} -lt ${macos%%.*} ]]; then
+# Until macOS 26, Command Line Tools were numbered one ahead of macOS (CLT 16 for macOS 15)
+want=${macos%%.*}
+((want < 26)) && want=$((want + 1))
+if [[ -n $clt && ${clt%%.*} -lt $want ]]; then
   # Left over from an older macOS: Homebrew refuses to build with them
   echo "Command Line Tools $clt are older than macOS $macos, updating (asks for your password)"
   label=$(softwareupdate --list 2>/dev/null | sed -n 's/^\* Label: \(Command Line Tools.*\)$/\1/p' | sort -V | tail -1 || true)
@@ -37,7 +40,7 @@ ok
 
 step "gh, chezmoi, 1Password"
 # </dev/null: with curl | bash, brew would otherwise read the rest of this script as input
-brew install gh chezmoi </dev/null
+brew install gh chezmoi jq </dev/null
 brew install --cask 1password-cli </dev/null
 if brew install --cask --adopt 1password </dev/null; then
   ok
@@ -51,12 +54,16 @@ gh auth setup-git
 ok
 
 step "1Password CLI"
+removed_manual=
 until op vault list >/dev/null 2>&1; do
   manual=$(op account list --format=json 2>/dev/null | jq -r '.[] | .shorthand // empty' || true)
-  if [[ -n $manual ]]; then
+  if [[ -n $manual && -z $removed_manual ]]; then
     # An account added with `op account add` signs in one terminal at a time, so the rest of the install can't use it
     echo "Removing the account added to op by hand ($manual), so op signs in through the 1Password app instead"
-    for account in $manual; do op signout --account "$account" --forget 2>/dev/null || true; done
+    for account in $manual; do
+      op signout --account "$account" --forget 2>/dev/null || op account forget "$account" || true
+    done
+    removed_manual=1
     continue
   fi
   if op vault list --debug 2>&1 | grep -q 'operation not permitted'; then
