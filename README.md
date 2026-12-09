@@ -41,18 +41,21 @@ The Obsidian vault (private repo) is cloned to `~/obsidian` with a hook that pus
 1. Vite+ (node, npm, pnpm)
 2. `brew bundle` from `Brewfile` (apps and CLIs). A failed entry prints a warning and the rest carries on.
 3. Non-Homebrew macOS apps (`GotEmail`, `Wonder`) and Sublime Package Control
-4. Global npm / pnpm / bun / uv packages from `packages/*.txt`
-5. Ruby from `~/.rbenv/version` (compiles, a few minutes)
-6. Agent skills from `skills/skill-lock.json`
-7. `treg` CLI and agent skill
-8. Claude plugins and marketplaces
-9. gh extensions
+4. macOS settings: appearance, keyboard and shortcuts, trackpad, menu bar, hot corners, Dock, Finder
+5. Global npm / pnpm / bun / uv packages from `packages/*.txt`
+6. Ruby from `~/.rbenv/version` (compiles, a few minutes)
+7. Agent skills from `skills/skill-lock.json`
+8. `treg` CLI and agent skill
+9. Claude plugins and marketplaces
+10. gh extensions
 
 It ends with `==> Done. Open a new terminal.`
 
 ### 4. After install
 
 - Open a new terminal so the shell config loads.
+- Log out and back in so key repeat takes effect.
+- Wallpaper: System Settings > Wallpaper > The Cliffs (macOS downloads it). Screen saver: an aerial.
 - Sign in to the apps you use (1Password, Slack, Chrome, Claude, etc.).
 - Obsidian: open `~/obsidian` as a vault, then log in again to the Garmin and Strava plugins (their tokens aren't in git).
 - SSH: create a key (or use 1Password's SSH agent), add it to GitHub as an auth and a signing key, then add it to `home/dot_config/git/allowed_signers`.
