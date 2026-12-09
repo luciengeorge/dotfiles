@@ -1,8 +1,14 @@
 #!/bin/bash
+{{- $retry := joinPath .chezmoi.homeDir ".local/state/dotfiles/retry-extra-apps" }}
+{{- if stat $retry }}
+# last failed run (a new one makes this step run again): {{ include $retry | trim }}
+{{- end }}
 set -uo pipefail
 [[ -n ${CI:-} ]] && exit 0
 
-printf '\n\033[1;34m==> %s\033[0m\n' "Extra macOS apps (GotEmail, Wonder, Sublime Package Control)"
+# shellcheck source=/dev/null
+. "$CHEZMOI_WORKING_TREE/lib/install-status.sh"
+step "Extra macOS apps (GotEmail, Wonder, Sublime Package Control)"
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 install_gotemail() {
@@ -49,9 +55,16 @@ install_sublime_package_control() {
   [[ -f $pkg ]] && return 0
   mkdir -p "$dir"
   curl -fsSL "https://github.com/sublimehq/package_control/releases/latest/download/Package.Control.sublime-package" -o "$pkg" \
-    || echo "warning: Sublime Package Control install failed" >&2
+    || { echo "warning: Sublime Package Control install failed" >&2; rm -f "$pkg"; return 1; }
 }
 
-install_gotemail || true
-install_wonder || true
-install_sublime_package_control || true
+failed=()
+install_gotemail || failed+=(GotEmail)
+install_wonder || failed+=(Wonder)
+install_sublime_package_control || failed+=("Sublime Package Control")
+if ((${#failed[@]})); then
+  retry_next_apply extra-apps
+  fail "not installed: ${failed[*]}" "retried on every chezmoi apply until installed"
+else
+  ok
+fi

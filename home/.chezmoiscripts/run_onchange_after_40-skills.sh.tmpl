@@ -2,12 +2,27 @@
 # shellcheck disable=SC1091
 {{- $lock := joinPath .chezmoi.workingTree "skills/skill-lock.json" }}
 # lock {{ include $lock | sha256sum }}
+{{- $retry := joinPath .chezmoi.homeDir ".local/state/dotfiles/retry-skills" }}
+{{- if stat $retry }}
+# last failed run (a new one makes this step run again): {{ include $retry | trim }}
+{{- end }}
 set -uo pipefail
-printf '\n\033[1;34m==> %s\033[0m\n' "Agent skills"
+. "$CHEZMOI_WORKING_TREE/lib/install-status.sh"
+step "Agent skills"
+failed=()
 [[ -r $HOME/.vite-plus/env ]] && . "$HOME/.vite-plus/env"
 eval "$(/opt/homebrew/bin/brew shellenv)"
-jq -r '.skills | to_entries | group_by(.value.source)[] | [(.[0].value | if .sourceType == "well-known" then "https://" + .source else .source end), (map(.key) | join(" "))] | @tsv' {{ $lock | quote }} |
-  while IFS=$'\t' read -r src names; do
-    # shellcheck disable=SC2086
-    npx -y skills add "$src" -g -a claude-code -s $names -y </dev/null || echo "skills: failed $src" >&2
-  done
+jq -r '.skills | to_entries | group_by(.value.source)[] | [(.[0].value | if .sourceType == "well-known" then "https://" + .source else .source end), (map(.key) | join(" "))] | @tsv' {{ $lock | quote }} >"$DOTFILES_STATE/skill-sources"
+while IFS=$'\t' read -r src names; do
+  # shellcheck disable=SC2086
+  npx -y skills add "$src" -g -a claude-code -s $names -y </dev/null || failed+=("$src")
+done <"$DOTFILES_STATE/skill-sources"
+rm -f "$DOTFILES_STATE/skill-sources"
+
+if ((${#failed[@]})); then
+  retry_next_apply skills
+  printf -v what '%s, ' "${failed[@]}"
+  fail "failed: ${what%, }" "retried on every chezmoi apply until it works"
+else
+  ok
+fi

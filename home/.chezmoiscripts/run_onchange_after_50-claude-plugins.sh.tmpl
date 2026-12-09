@@ -1,13 +1,34 @@
 #!/bin/bash
 # settings {{ include "dot_claude/private_settings.json" | sha256sum }}
+{{- $retry := joinPath .chezmoi.homeDir ".local/state/dotfiles/retry-claude-plugins" }}
+{{- if stat $retry }}
+# last failed run (a new one makes this step run again): {{ include $retry | trim }}
+{{- end }}
 set -uo pipefail
-printf '\n\033[1;34m==> %s\033[0m\n' "Claude plugins"
+# shellcheck source=/dev/null
+. "$CHEZMOI_WORKING_TREE/lib/install-status.sh"
+step "Claude plugins"
 export PATH=$HOME/.local/bin:/opt/homebrew/bin:$PATH
-command -v claude >/dev/null || { echo "claude not installed, skipping plugins" >&2; exit 0; }
+if ! command -v claude >/dev/null; then
+  retry_next_apply claude-plugins
+  fail "claude missing (comes from the Brewfile)" "retried on every chezmoi apply until it works"
+  exit 0
+fi
+failed=()
 settings=$HOME/.claude/settings.json
 jq -r '.extraKnownMarketplaces // {} | to_entries[] | .value.source | select(.source == "github") | .repo' "$settings" |
   while read -r repo; do claude plugin marketplace add "$repo" </dev/null || true; done
 jq -r '.extraKnownMarketplaces // {} | to_entries[] | .value.source | select(.source == "git") | .url' "$settings" |
   while read -r url; do claude plugin marketplace add "$url" </dev/null || true; done
 jq -r '.enabledPlugins // {} | to_entries[] | select(.value) | .key | select(endswith("@builtin") | not)' "$settings" |
-  while read -r p; do claude plugin install "$p" </dev/null || echo "plugin: failed $p" >&2; done
+  while read -r p; do claude plugin install "$p" </dev/null || echo "$p" >>"$DOTFILES_STATE/plugins-failed"; done
+[[ -f $DOTFILES_STATE/plugins-failed ]] && while IFS= read -r p; do failed+=("$p"); done <"$DOTFILES_STATE/plugins-failed"
+rm -f "$DOTFILES_STATE/plugins-failed"
+
+if ((${#failed[@]})); then
+  retry_next_apply claude-plugins
+  printf -v what '%s, ' "${failed[@]}"
+  fail "failed: ${what%, }" "retried on every chezmoi apply until it works"
+else
+  ok
+fi

@@ -5,18 +5,46 @@
 # pnpm {{ include (joinPath $pkgs "pnpm.txt") | sha256sum }}
 # bun {{ include (joinPath $pkgs "bun.txt") | sha256sum }}
 # uv {{ include (joinPath $pkgs "uv.txt") | sha256sum }}
+{{- $retry := joinPath .chezmoi.homeDir ".local/state/dotfiles/retry-packages" }}
+{{- if stat $retry }}
+# last failed run (a new one makes this step run again): {{ include $retry | trim }}
+{{- end }}
 set -uo pipefail
-printf '\n\033[1;34m==> %s\033[0m\n' "Global npm / pnpm / bun / uv packages"
+. "$CHEZMOI_WORKING_TREE/lib/install-status.sh"
+step "Global npm / pnpm / bun / uv packages"
 eval "$(/opt/homebrew/bin/brew shellenv)"
+# Vite+ provides node, npm and pnpm; its own step runs only once, so install it here if that failed
+[[ -x $HOME/.vite-plus/bin/vp ]] || curl -fsSL https://vite.plus | VP_NODE_MANAGER=yes bash
 [[ -r $HOME/.vite-plus/env ]] && . "$HOME/.vite-plus/env"
 export PNPM_HOME=$HOME/Library/pnpm BUN_INSTALL=$HOME/.bun
 export PATH=$PNPM_HOME:$BUN_INSTALL/bin:$HOME/.local/bin:$PATH
 pkgs={{ $pkgs | quote }}
 list() { grep -v '^\s*$' "$pkgs/$1"; }
+failed=()
 
-npm install -g $(list npm.txt)
-command -v pnpm >/dev/null || npm install -g pnpm
-pnpm add -g $(list pnpm.txt)
+if command -v npm >/dev/null; then
+  npm install -g $(list npm.txt) || failed+=(npm)
+  command -v pnpm >/dev/null || npm install -g pnpm
+else
+  failed+=("npm (missing: Vite+ didn't install)")
+fi
+if command -v pnpm >/dev/null; then
+  pnpm add -g $(list pnpm.txt) || failed+=(pnpm)
+else
+  failed+=("pnpm (missing)")
+fi
 command -v bun >/dev/null || curl -fsSL https://bun.sh/install | bash
-bun add -g $(list bun.txt)
-for p in $(list uv.txt); do uv tool install "$p"; done
+bun add -g $(list bun.txt) || failed+=(bun)
+if command -v uv >/dev/null; then
+  for p in $(list uv.txt); do uv tool install "$p" || failed+=("uv $p"); done
+else
+  failed+=("uv (missing: comes from the Brewfile)")
+fi
+
+if ((${#failed[@]})); then
+  retry_next_apply packages
+  printf -v what '%s, ' "${failed[@]}"
+  fail "${what%, }" "retried on every chezmoi apply until it works"
+else
+  ok
+fi

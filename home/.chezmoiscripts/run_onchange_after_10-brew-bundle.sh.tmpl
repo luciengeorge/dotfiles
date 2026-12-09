@@ -1,9 +1,44 @@
 #!/bin/bash
 # Brewfile hash: {{ include (joinPath .chezmoi.workingTree "Brewfile") | sha256sum }}
-set -euo pipefail
-printf '\n\033[1;34m==> %s\033[0m\n' "Brewfile (longest step)"
+{{- $retry := joinPath .chezmoi.homeDir ".local/state/dotfiles/retry-brewfile" }}
+{{- if stat $retry }}
+# last failed run (a new one makes this step run again): {{ include $retry | trim }}
+{{- end }}
+set -uo pipefail
+# shellcheck source=/dev/null
+. "$CHEZMOI_WORKING_TREE/lib/install-status.sh"
+step "Brewfile (longest step)"
 eval "$(/opt/homebrew/bin/brew shellenv)"
-# brew bundle adopts apps already in /Applications. --force retry replaces copies it can't adopt (older version, not self-updating).
-brew bundle --file={{ joinPath .chezmoi.workingTree "Brewfile" | quote }} --no-upgrade \
-  || brew bundle --file={{ joinPath .chezmoi.workingTree "Brewfile" | quote }} --no-upgrade --force \
-  || echo "warning: some Brewfile entries failed, continuing. Re-run: brew bundle --file={{ joinPath .chezmoi.workingTree "Brewfile" }}" >&2
+file={{ joinPath .chezmoi.workingTree "Brewfile" | quote }}
+log=$(mktemp)
+
+# Xcode comes from the App Store in this same Brewfile; formulae like swiftlint need its license accepted
+accept_xcode_license() {
+  [[ -d /Applications/Xcode.app ]] || return 0
+  xcodebuild -license check >/dev/null 2>&1 || sudo xcodebuild -license accept
+}
+
+# Retries cover dropped downloads and Xcode arriving mid-run. brew bundle adopts apps already in /Applications;
+# the last try uses --force to replace copies it can't adopt (older version of an app that doesn't self-update).
+accept_xcode_license
+for try in 1 2 3; do
+  args=(--file="$file" --no-upgrade)
+  ((try == 3)) && args+=(--force)
+  brew bundle "${args[@]}" 2>&1 | tee -a "$log" && break
+  accept_xcode_license
+done
+
+missing=$(brew bundle check --file="$file" --no-upgrade --verbose 2>&1 |
+  sed -nE 's/^→ [A-Za-z]+ (.+) needs to be installed.*/\1/p' | tr '\n' ' ')
+missing=${missing% }
+if [[ -z $missing ]]; then
+  ok
+else
+  retry_next_apply brewfile
+  hint="retried on every chezmoi apply until installed, or now: brew bundle --file=$file"
+  grep -q 'Operation not permitted' "$log" && hint="Privacy & Security > App Management: turn on Terminal, then $hint"
+  grep -q 'Command Line Tools are too outdated' "$log" && hint="update Command Line Tools in Software Update, then $hint"
+  grep -q 'full installation of Xcode' "$log" && hint="finish installing Xcode from the App Store, then $hint"
+  fail "not installed: $missing" "$hint"
+fi
+rm -f "$log"

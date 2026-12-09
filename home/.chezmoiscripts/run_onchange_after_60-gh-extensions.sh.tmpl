@@ -1,0 +1,26 @@
+#!/bin/bash
+{{- $retry := joinPath .chezmoi.homeDir ".local/state/dotfiles/retry-gh-extensions" }}
+{{- if stat $retry }}
+# last failed run (a new one makes this step run again): {{ include $retry | trim }}
+{{- end }}
+set -uo pipefail
+# shellcheck source=/dev/null
+. "$CHEZMOI_WORKING_TREE/lib/install-status.sh"
+step "gh extensions"
+export PATH=/opt/homebrew/bin:$PATH
+if ! gh auth status >/dev/null 2>&1; then
+  retry_next_apply gh-extensions
+  fail "gh not logged in" "gh auth login, then chezmoi apply"
+  exit 0
+fi
+installed=$(gh extension list)
+failed=()
+for ext in github/gh-copilot github/gh-stack; do
+  grep -q "${ext#*/}" <<<"$installed" || gh extension install "$ext" || failed+=("$ext")
+done
+if ((${#failed[@]})); then
+  retry_next_apply gh-extensions
+  fail "failed: ${failed[*]}" "retried on every chezmoi apply until it works"
+else
+  ok
+fi
