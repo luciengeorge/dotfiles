@@ -66,7 +66,7 @@ until op vault list >/dev/null 2>&1; do
     removed_manual=1
     continue
   fi
-  if op vault list --debug 2>&1 | grep -q 'operation not permitted'; then
+  if grep -q 'operation not permitted' <<<"$(op vault list --debug 2>&1)"; then
     fail "macOS blocks Terminal from reading 1Password's settings" "Full Disk Access (opened for you): turn on Terminal, quit Terminal (⌘Q), reopen it, run the install command again"
     open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
     summary
