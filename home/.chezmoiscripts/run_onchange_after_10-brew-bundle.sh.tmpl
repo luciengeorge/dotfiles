@@ -18,13 +18,23 @@ accept_xcode_license() {
   xcodebuild -license check >/dev/null 2>&1 || sudo xcodebuild -license accept
 }
 
+# In a terminal, run through `script` rather than tee: brew and mas then still see a terminal and show live
+# download progress, which a pipe hides. `script` needs a terminal on stdin, so pipe through tee otherwise (CI).
+bundle() {
+  if [[ -t 0 && -t 1 ]]; then
+    script -q -a "$log" brew bundle "$@"
+  else
+    brew bundle "$@" 2>&1 | tee -a "$log"
+  fi
+}
+
 # Retries cover dropped downloads and Xcode arriving mid-run. brew bundle adopts apps already in /Applications;
 # the last try uses --force to replace copies it can't adopt (older version of an app that doesn't self-update).
 accept_xcode_license
 for try in 1 2 3; do
   args=(--file="$file" --no-upgrade)
   ((try == 3)) && args+=(--force)
-  brew bundle "${args[@]}" 2>&1 | tee -a "$log" && break
+  bundle "${args[@]}" && break
   accept_xcode_license
 done
 
