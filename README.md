@@ -30,7 +30,7 @@ They come in this order. Everything else runs on its own.
 | Xcode Command Line Tools | Click Install in the popup, wait, press enter in Terminal |
 | Homebrew | Type your Mac password, press enter to confirm |
 | GitHub login | Copy the code shown, press enter, approve in the browser |
-| 1Password | Open the app, sign in, turn on Settings > Developer > Integrate with 1Password CLI, press enter |
+| 1Password | Open the app, sign in, turn on Settings > Developer > Integrate with 1Password CLI, press enter. If it keeps asking: allow Terminal under Privacy & Security > Full Disk Access (macOS blocks `op` from reading 1Password's settings), restart Terminal, rerun |
 | "Pull secrets from 1Password" | `y` (or `n` to leave secrets as `REPLACE_ME`) |
 | Touch ID / 1Password approval | Approve when `op` asks to read the secrets |
 
@@ -68,7 +68,7 @@ It ends with `==> Done. Open a new terminal.`
 | Some Brewfile apps missing | `brew bundle --file=~/src/luciengeorge/dotfiles/Brewfile` |
 | Said no to secrets, want them now | `chezmoi init --prompt`, answer `y`, then `chezmoi apply` |
 | A secret is `REPLACE_ME` | Check the field exists in the 1Password `dotfiles` item, then `chezmoi apply` |
-| Mac had a previous user | Handled: their Homebrew is taken over and updated (asks for your password); apps already in `/Applications` are adopted, or replaced if Homebrew can't adopt them. After: `brew upgrade` for their outdated packages, `brew bundle cleanup --file=~/src/luciengeorge/dotfiles/Brewfile --force` to remove what isn't in the Brewfile |
+| Mac had a previous user | Before you start: System Settings > Privacy & Security > App Management, turn on Terminal (otherwise macOS blocks Homebrew from taking over their apps). Then it's handled: their Homebrew is taken over and updated (asks for your password); apps already in `/Applications` are adopted, or replaced if Homebrew can't adopt them. After: `brew upgrade` for their outdated packages, `brew bundle cleanup --file=~/src/luciengeorge/dotfiles/Brewfile --force` to remove what isn't in the Brewfile |
 
 ### Keep it up to date
 
