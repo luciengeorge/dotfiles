@@ -90,5 +90,6 @@ It ends with `==> Done. Open a new terminal.`
 - `private_` and template files are copies. After an app rewrites one (Claude `settings.json`, Warp `settings.toml`, T3 Code `~/.t3/userdata/*.json`), run `chezmoi re-add`.
 - New secret: add a field to the `dotfiles` 1Password item, reference it with `{{ includeTemplate "op" (dict "ctx" . "field" "NAME") }}`.
 - T3 Code threads (plus the Claude and Codex sessions they resume) aren't in this repo. Move them with `t3-backup` on the old Mac, then `t3-backup restore` on the new one with T3 quit. Archives go to iCloud Drive `Backups/t3`; the newest 3 are kept.
+- macOS settings (appearance, keyboard, trackpad, hot corners, Dock, Finder) live in `home/.chezmoiscripts/run_onchange_after_17-macos-defaults.sh`. Editing it reapplies on the next `chezmoi apply`. Find a setting's key with `defaults read <domain>` before and after changing it in System Settings.
 - Machine-only shell config: `~/.config/zsh/local.zsh` (not tracked).
 - Refresh lists: `brew bundle dump --describe --force`, `npm ls -g`, `cp ~/.agents/.skill-lock.json skills/` (trim to `source*`/`skillPath`).
