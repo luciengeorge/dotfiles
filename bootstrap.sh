@@ -9,12 +9,19 @@ xcode-select -p >/dev/null 2>&1 || { xcode-select --install; read -rp "Press ent
 step "Homebrew"
 if [[ ! -x /opt/homebrew/bin/brew ]]; then
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" </dev/tty
+else
+  # Used Mac: brew may belong to another account, and an old brew crashes on a newer macOS
+  [[ -w /opt/homebrew ]] || sudo chown -R "$(whoami):admin" /opt/homebrew
+  git -C /opt/homebrew fetch -q origin
+  git -C /opt/homebrew remote set-head origin --auto >/dev/null
+  git -C /opt/homebrew reset -q --hard origin/HEAD
 fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 step "gh, chezmoi, 1Password"
-brew install gh chezmoi
-brew install --cask 1password 1password-cli
+# </dev/null: with curl | bash, brew would otherwise read the rest of this script as input
+brew install gh chezmoi </dev/null
+brew install --cask --adopt 1password 1password-cli </dev/null
 
 step "GitHub login"
 gh auth status >/dev/null 2>&1 || gh auth login --hostname github.com --git-protocol https --web </dev/tty
