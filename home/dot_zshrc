@@ -21,6 +21,7 @@ path=(
   $HOME/.local/bin
   $HOME/.bun/bin
   $HOME/.grok/bin
+  $HOME/Library/pnpm/bin
   $HOME/Library/pnpm
   $path
   $HOME/.lmstudio/bin

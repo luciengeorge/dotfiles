@@ -13,7 +13,11 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 if ! command -v rbenv >/dev/null; then
   retry_next_apply ruby
   fail "rbenv missing (comes from the Brewfile)" "retried on every chezmoi apply until it works"
-elif rbenv install --skip-existing "$version"; then
+elif {
+  # An old ruby-build (e.g. left by a previous user) doesn't know newer Ruby versions
+  rbenv install --list-all 2>/dev/null | grep -qx "$version" || brew upgrade ruby-build
+  rbenv install --skip-existing "$version"
+}; then
   ok
 else
   retry_next_apply ruby

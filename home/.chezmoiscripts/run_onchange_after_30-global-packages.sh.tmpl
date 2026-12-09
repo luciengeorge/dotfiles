@@ -17,13 +17,15 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 [[ -x $HOME/.vite-plus/bin/vp ]] || curl -fsSL https://vite.plus | VP_NODE_MANAGER=yes bash
 [[ -r $HOME/.vite-plus/env ]] && . "$HOME/.vite-plus/env"
 export PNPM_HOME=$HOME/Library/pnpm BUN_INSTALL=$HOME/.bun
-export PATH=$PNPM_HOME:$BUN_INSTALL/bin:$HOME/.local/bin:$PATH
+# pnpm 11+ puts global binaries in $PNPM_HOME/bin and refuses to install if that is not on PATH
+export PATH=$PNPM_HOME/bin:$PNPM_HOME:$BUN_INSTALL/bin:$HOME/.local/bin:$PATH
 pkgs={{ $pkgs | quote }}
 list() { grep -v '^\s*$' "$pkgs/$1"; }
 failed=()
 
 if command -v npm >/dev/null; then
-  npm install -g $(list npm.txt) || failed+=(npm)
+  # npm 11.19+ skips install scripts in global installs unless allowed; these packages need theirs (esbuild and fsevents come with tsx)
+  npm install -g --allow-scripts="$(list npm.txt | paste -sd, -),esbuild,fsevents" $(list npm.txt) || failed+=(npm)
   command -v pnpm >/dev/null || npm install -g pnpm
 else
   failed+=("npm (missing: Vite+ didn't install)")
