@@ -68,6 +68,7 @@ It ends with `==> Done. Open a new terminal.`
 | Some Brewfile apps missing | `brew bundle --file=~/src/luciengeorge/dotfiles/Brewfile` |
 | Said no to secrets, want them now | `chezmoi init --prompt`, answer `y`, then `chezmoi apply` |
 | A secret is `REPLACE_ME` | Check the field exists in the 1Password `dotfiles` item, then `chezmoi apply` |
+| Mac had a previous user | Handled: their Homebrew is taken over and updated (asks for your password); apps already in `/Applications` are adopted, or replaced if Homebrew can't adopt them. After: `brew upgrade` for their outdated packages, `brew bundle cleanup --file=~/src/luciengeorge/dotfiles/Brewfile --force` to remove what isn't in the Brewfile |
 
 ### Keep it up to date
 

@@ -21,9 +21,7 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 step "gh, chezmoi, 1Password"
 # </dev/null: with curl | bash, brew would otherwise read the rest of this script as input
 brew install gh chezmoi </dev/null
-casks=(1password-cli)
-[[ -d /Applications/1Password.app ]] || casks+=(1password)
-brew install --cask "${casks[@]}" </dev/null
+brew install --cask --adopt 1password 1password-cli </dev/null
 
 step "GitHub login"
 gh auth status >/dev/null 2>&1 || gh auth login --hostname github.com --git-protocol https --web </dev/tty
