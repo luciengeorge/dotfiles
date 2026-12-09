@@ -30,7 +30,7 @@ They come in this order. Everything else runs on its own.
 | Xcode Command Line Tools | Click Install in the popup, wait, press enter in Terminal |
 | Homebrew | Type your Mac password, press enter to confirm |
 | GitHub login | Copy the code shown, press enter, approve in the browser |
-| 1Password | Open the app, sign in, turn on Settings > Developer > Integrate with 1Password CLI, press enter |
+| 1Password | Open the app, sign in, turn on Settings > Developer > Integrate with 1Password CLI, press enter. If it keeps asking: allow Terminal under Privacy & Security > Full Disk Access (macOS blocks `op` from reading 1Password's settings), restart Terminal, rerun |
 | "Pull secrets from 1Password" | `y` (or `n` to leave secrets as `REPLACE_ME`) |
 | Touch ID / 1Password approval | Approve when `op` asks to read the secrets |
 

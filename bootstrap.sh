@@ -31,6 +31,7 @@ gh auth setup-git
 
 step "1Password CLI"
 until op vault list >/dev/null; do
+  echo "If this repeats: allow Terminal in System Settings > Privacy & Security > Full Disk Access, then quit and reopen Terminal."
   read -rp "Open 1Password, sign in, enable Settings > Developer > Integrate with 1Password CLI, then press enter" </dev/tty
 done
 
