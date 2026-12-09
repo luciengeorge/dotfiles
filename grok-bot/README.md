@@ -2,11 +2,17 @@
 
 Templates and a setup prompt for rebuilding my Grok Bot fleet on a new account.
 
+Last updated: 9 Dec 2026.
+
 The full version, with personal context for each bot, is private: [Grok Bot fleet: new account setup (Nov 2026)](https://app.notion.com/p/421c39f3f25381ea80b3daac1f179bb8) (Notion, needs my login). This folder only has the parts that are safe to keep in a public repo.
+
+**Picking up where I left off:** the live handoff (open threads, pending decisions, active watches and per-bot state) is in the "Current state (pick up here)" section at the top of that Notion page. Read it before importing anything, and give each bot its part after pasting the setup prompt.
 
 ## Templates
 
 Import order is top to bottom. Chief of Staff goes first.
+
+The links below haven't changed since 23 Nov 2026. On 4 Dec 2026 each template was refreshed in place as a new version, so the same link always imports the latest setup.
 
 | Bot | Template name | Link | Getting-started skill | What it does |
 | --- | --- | --- | --- | --- |
@@ -26,7 +32,7 @@ Import order is top to bottom. Chief of Staff goes first.
 
 The two Interview Coach templates have the same title. Tell them apart by the description on the link page. Which interview process each one served is on the Notion page.
 
-Not moved: the archived LaunchLoop Newsletter and Revenue bots.
+Not moved: the archived LaunchLoop Newsletter and Revenue bots. Bots added after 23 Nov 2026 that have no public template are listed, with how to recreate them, on the Notion page.
 
 ## How to move
 
@@ -37,6 +43,7 @@ Not moved: the archived LaunchLoop Newsletter and Revenue bots.
 5. For bots with no getting-started skill (Freelance Manager, LaunchLoop Growth, Job Scout, Interview Coach inbox watch), follow the first-run steps on the Notion page, then ask the bot to save its own getting-started skill.
 6. Confirm or recreate each routine. When a routine exists on the new account, pause the matching one on the old account straight away so nothing runs twice.
 7. Keep old bots with live events running until those events are done.
+8. Recreate any one-off watches or reminders that are still running (listed on the Notion page with their end dates), and skip any whose end date has passed.
 
 ## Routines (schedules, UK time unless noted)
 
