@@ -30,7 +30,7 @@ gh auth status >/dev/null 2>&1 || gh auth login --hostname github.com --git-prot
 gh auth setup-git
 
 step "1Password CLI"
-until op vault list >/dev/null 2>&1; do
+until op vault list >/dev/null; do
   read -rp "Open 1Password, sign in, enable Settings > Developer > Integrate with 1Password CLI, then press enter" </dev/tty
 done
 
