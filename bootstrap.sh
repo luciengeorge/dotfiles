@@ -21,7 +21,9 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 step "gh, chezmoi, 1Password"
 # </dev/null: with curl | bash, brew would otherwise read the rest of this script as input
 brew install gh chezmoi </dev/null
-brew install --cask --adopt 1password 1password-cli </dev/null
+brew install --cask 1password-cli </dev/null
+brew install --cask --adopt 1password </dev/null \
+  || echo "warning: couldn't take over the existing 1Password app (allow Terminal in System Settings > Privacy & Security > App Management). Continuing." >&2
 
 step "GitHub login"
 gh auth status >/dev/null 2>&1 || gh auth login --hostname github.com --git-protocol https --web </dev/tty
