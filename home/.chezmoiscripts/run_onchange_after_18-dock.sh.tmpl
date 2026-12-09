@@ -1,0 +1,60 @@
+#!/bin/bash
+{{- $apps := list
+  "/System/Applications/App Store.app"
+  "/Applications/Spark Desktop.app"
+  "/Applications/GotEmail.app"
+  "/Applications/Google Chrome.app"
+  "/System/Applications/Messages.app"
+  "/Applications/Spotify.app"
+  "/System/Applications/Photos.app"
+  "/System/Applications/Reminders.app"
+  "/System/Applications/Notes.app"
+  "/Applications/Notion Calendar.app"
+  "/Applications/Notion.app"
+  "/Applications/Slack.app"
+  "/Applications/WhatsApp.app"
+  "/Applications/T3 Code (Beta).app"
+  "/Applications/Cursor.app"
+  "/Applications/Warp.app"
+  "/Applications/Obsidian.app"
+  "/Applications/Figma.app"
+  "/Applications/Linear.app"
+  "/Applications/Paper.app"
+  "/Applications/Claude.app"
+  "/Applications/Wispr Flow.app"
+  "/Applications/Grok Bot.app"
+  "/System/Applications/Stocks.app"
+  "/System/Applications/TV.app"
+  "/Applications/1Password.app"
+  "/System/Applications/System Settings.app"
+}}
+# Re-runs when one of these apps, or dockutil, gets installed: {{ range $apps }}{{ if stat . }}1{{ else }}0{{ end }}{{ end }} {{ if stat "/opt/homebrew/bin/dockutil" }}1{{ else }}0{{ end }}
+set -uo pipefail
+[[ -n ${CI:-} ]] && exit 0
+
+# shellcheck source=/dev/null
+. "$CHEZMOI_WORKING_TREE/lib/install-status.sh"
+step "Dock apps"
+eval "$(/opt/homebrew/bin/brew shellenv)"
+command -v dockutil >/dev/null || { fail "dockutil not installed" "brew install dockutil, then chezmoi apply"; exit 0; }
+
+apps=({{ range $apps }}
+  {{ . | quote }}{{ end }}
+)
+missing=()
+dockutil --remove all --no-restart >/dev/null
+for app in "${apps[@]}"; do
+  if [[ -e $app ]]; then
+    dockutil --add "$app" --no-restart >/dev/null
+  else
+    missing+=("$(basename "$app" .app)")
+  fi
+done
+killall Dock 2>/dev/null || true
+
+if ((${#missing[@]})); then
+  printf -v waiting '%s, ' "${missing[@]}"
+  ok "waiting for ${waiting%, } (added on a later chezmoi apply once installed)"
+else
+  ok
+fi

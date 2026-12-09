@@ -34,7 +34,7 @@ jobs:
             out="$RUNNER_TEMP/scripts/$(basename "$f" .tmpl)"
             chezmoi execute-template < "$f" > "$out"
           done
-          shellcheck bootstrap.sh "$RUNNER_TEMP"/scripts/*
+          shellcheck bootstrap.sh lib/install-status.sh "$RUNNER_TEMP"/scripts/*
 
       - name: Verify
         run: |

@@ -1,8 +1,12 @@
 #!/bin/bash
-set -euo pipefail
+set -uo pipefail
 [[ -n ${CI:-} ]] && exit 0
 
-printf '\n\033[1;34m==> %s\033[0m\n' "Rectangle preferences"
+# shellcheck source=/dev/null
+. "$CHEZMOI_WORKING_TREE/lib/install-status.sh"
+step "Rectangle preferences"
+errors=0
+trap 'errors=$((errors + 1))' ERR
 defaults write com.knollsoft.Rectangle SUAutomaticallyUpdate -bool true
 defaults write com.knollsoft.Rectangle SUEnableAutomaticChecks -bool true
 defaults write com.knollsoft.Rectangle allowAnyShortcut -bool true
@@ -13,3 +17,10 @@ defaults write com.knollsoft.Rectangle moveCursorAcrossDisplays -int 1
 defaults write com.knollsoft.Rectangle subsequentExecutionMode -int 1
 defaults write com.knollsoft.Rectangle reflowTodo -dict keyCode -int 45 modifierFlags -int 786432
 defaults write com.knollsoft.Rectangle toggleTodo -dict keyCode -int 11 modifierFlags -int 786432
+
+trap - ERR
+if ((errors)); then
+  fail "$errors settings didn't apply" "bash $CHEZMOI_SOURCE_DIR/$CHEZMOI_SOURCE_FILE"
+else
+  ok
+fi

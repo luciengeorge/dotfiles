@@ -55,7 +55,6 @@ brew "redis"
 
 # Cloud and deploy
 brew "aws-sam-cli"
-brew "azure-cli"
 brew "flyctl"
 brew "heroku/brew/heroku"
 brew "stripe-cli"

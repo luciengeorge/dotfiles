@@ -39,9 +39,9 @@ They come in this order. Everything else runs on its own.
 The Obsidian vault (private repo) is cloned to `~/obsidian` with a hook that pushes each commit. The repo is cloned to `~/src/luciengeorge/dotfiles`, the config files are linked into `~`, then these run in order:
 
 1. Vite+ (node, npm, pnpm)
-2. `brew bundle` from `Brewfile` (apps and CLIs). A failed entry prints a warning and the rest carries on.
+2. `brew bundle` from `Brewfile` (apps and CLIs), retried for dropped downloads; Xcode's license is accepted when it arrives
 3. Non-Homebrew macOS apps (`GotEmail`, `Wonder`) and Sublime Package Control
-4. macOS settings: appearance, keyboard and shortcuts, trackpad, menu bar, hot corners, Dock, Finder
+4. macOS settings: appearance, keyboard and shortcuts, trackpad, menu bar, hot corners, Dock, Finder. Dock apps that aren't installed yet are added on a later `chezmoi apply`, once they are
 5. Global npm / pnpm / bun / uv packages from `packages/*.txt`
 6. Ruby from `~/.rbenv/version` (compiles, a few minutes)
 7. Agent skills from `skills/skill-lock.json`
@@ -49,7 +49,9 @@ The Obsidian vault (private repo) is cloned to `~/obsidian` with a hook that pus
 9. Claude plugins and marketplaces
 10. gh extensions
 
-It ends with `==> Done. Open a new terminal.`
+Before any of that, it updates Command Line Tools left over from an older macOS, and if `op` can't sign in it says why (and fixes a hand-added `op` account).
+
+No step stops the others. It ends with a summary: ✓ or ✗ per step, each ✗ with its fix. Failed installs (Brewfile, extra apps, packages, Ruby, skills, plugins, gh extensions) run again on every `chezmoi apply` until they work, and every `chezmoi apply` that runs a step prints the summary too.
 
 ### 4. After install
 
@@ -64,11 +66,10 @@ It ends with `==> Done. Open a new terminal.`
 
 | Problem | Fix |
 | --- | --- |
-| Script stopped part way | Fix the cause, then run the one-liner again, or `chezmoi apply` if the repo is already cloned |
-| Some Brewfile apps missing | `brew bundle --file=~/src/luciengeorge/dotfiles/Brewfile` |
+| A ✗ in the summary | Do its fix line, then `chezmoi apply` (or the one-liner again if it stopped before cloning the repo) |
 | Said no to secrets, want them now | `chezmoi init --prompt`, answer `y`, then `chezmoi apply` |
 | A secret is `REPLACE_ME` | Check the field exists in the 1Password `dotfiles` item, then `chezmoi apply` |
-| Mac had a previous user | Before you start: System Settings > Privacy & Security > App Management, turn on Terminal (otherwise macOS blocks Homebrew from taking over their apps). Then it's handled: their Homebrew is taken over and updated (asks for your password); apps already in `/Applications` are adopted, or replaced if Homebrew can't adopt them. After: `brew upgrade` for their outdated packages, `brew bundle cleanup --file=~/src/luciengeorge/dotfiles/Brewfile --force` to remove what isn't in the Brewfile |
+| Mac had a previous user | Before you start: System Settings > Privacy & Security > App Management and Full Disk Access, turn on Terminal (otherwise macOS blocks Homebrew from taking over their apps and `op` from seeing 1Password). Then it's handled: their Homebrew is taken over and updated (asks for your password), old Command Line Tools updated, apps already in `/Applications` adopted, or replaced if Homebrew can't adopt them. After: `brew upgrade` for their outdated packages, `brew bundle cleanup --file=~/src/luciengeorge/dotfiles/Brewfile --force` to remove what isn't in the Brewfile |
 
 ### Keep it up to date
 

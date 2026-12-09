@@ -1,7 +1,25 @@
 #!/bin/bash
 # ruby {{ include (joinPath .chezmoi.sourceDir "dot_rbenv/version") | sha256sum }}
-set -euo pipefail
-printf '\n\033[1;34m==> %s\033[0m\n' "Ruby $(cat "$HOME/.rbenv/version") via rbenv (compiles, a few minutes)"
+{{- $retry := joinPath .chezmoi.homeDir ".local/state/dotfiles/retry-ruby" }}
+{{- if stat $retry }}
+# last failed run (a new one makes this step run again): {{ include $retry | trim }}
+{{- end }}
+set -uo pipefail
+# shellcheck source=/dev/null
+. "$CHEZMOI_WORKING_TREE/lib/install-status.sh"
+version=$(cat "$HOME/.rbenv/version")
+step "Ruby $version via rbenv (compiles, a few minutes)"
 eval "$(/opt/homebrew/bin/brew shellenv)"
-command -v rbenv >/dev/null || { echo "rbenv not installed, skipping ruby" >&2; exit 0; }
-rbenv install --skip-existing "$(cat "$HOME/.rbenv/version")"
+if ! command -v rbenv >/dev/null; then
+  retry_next_apply ruby
+  fail "rbenv missing (comes from the Brewfile)" "retried on every chezmoi apply until it works"
+elif {
+  # An old ruby-build (e.g. left by a previous user) doesn't know newer Ruby versions
+  rbenv install --list-all 2>/dev/null | grep -qx "$version" || brew upgrade ruby-build
+  rbenv install --skip-existing "$version"
+}; then
+  ok
+else
+  retry_next_apply ruby
+  fail "compile failed" "retried on every chezmoi apply, or now: rbenv install $version"
+fi
