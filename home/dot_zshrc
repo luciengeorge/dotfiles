@@ -52,7 +52,12 @@ _cache_eval rbenv rbenv rbenv init - --no-rehash zsh
 _cache_eval op op op completion zsh && compdef _op op
 _cache_eval entire entire entire completion zsh
 
-[[ -r $HOME/.vite-plus/env ]] && source $HOME/.vite-plus/env
+# Newer Vite+ installs keep env under ~/.config
+for _vp_env in $HOME/.config/vite-plus/env $HOME/.vite-plus/env; do
+  [[ -r $_vp_env ]] && { source $_vp_env; break; }
+done
+unset _vp_env
+[[ -s $HOME/.bun/_bun ]] && source $HOME/.bun/_bun
 
 for _gcloud in ${HOMEBREW_PREFIX:-/opt/homebrew}/share/google-cloud-sdk $HOME/google-cloud-sdk; do
   [[ -r $_gcloud/path.zsh.inc ]] || continue

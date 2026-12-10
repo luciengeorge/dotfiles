@@ -1,0 +1,49 @@
+#!/bin/bash
+# Saves the desktop widget layout to 1Password (it holds e.g. the Weather location, and this repo is public), or
+# restores it. Reading or writing it needs Full Disk Access for the app running this (Terminal, Warp, T3 Code).
+#   desktop-widgets save
+#   desktop-widgets restore [--if-changed]   exits 2 when nothing is saved yet
+set -euo pipefail
+domain=$HOME/Library/Containers/com.apple.notificationcenterui/Data/Library/Preferences/com.apple.notificationcenterui
+title="dotfiles desktop widgets"
+op_args=(--vault {{ .opVault | quote }} --account {{ .opAccount | quote }})
+state=$HOME/.local/state/dotfiles/desktop-widgets.sha
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+if ! ls "${domain%/*}" >/dev/null 2>&1; then
+  echo "Can't open the widget settings: give this app Full Disk Access in System Settings > Privacy & Security, then restart it" >&2
+  exit 1
+fi
+
+case ${1:-} in
+save)
+  plutil -extract widgets xml1 -o "$tmp/widgets.plist" "$domain.plist"
+  if op item get "$title" "${op_args[@]}" >/dev/null 2>&1; then
+    op document edit "$title" "$tmp/widgets.plist" "${op_args[@]}" >/dev/null
+  else
+    op document create "$tmp/widgets.plist" --title "$title" --file-name widgets.plist "${op_args[@]}" >/dev/null
+  fi
+  mkdir -p "${state%/*}"
+  shasum -a 256 <"$tmp/widgets.plist" >"$state"
+  echo "Saved $(plutil -extract widgets.instances raw "$domain.plist") widgets to 1Password ($title)"
+  ;;
+restore)
+  op item get "$title" "${op_args[@]}" >/dev/null 2>&1 || { echo "No widgets saved in 1Password yet"; exit 2; }
+  op document get "$title" --out-file "$tmp/widgets.plist" "${op_args[@]}" >/dev/null
+  sum=$(shasum -a 256 <"$tmp/widgets.plist")
+  if [[ ${2:-} == --if-changed && -f $state && $(cat "$state") == "$sum" ]]; then
+    echo "Widgets unchanged"
+    exit 0
+  fi
+  defaults write "$domain" widgets "$(cat "$tmp/widgets.plist")"
+  killall NotificationCenter 2>/dev/null || true
+  mkdir -p "${state%/*}"
+  echo "$sum" >"$state"
+  echo "Restored desktop widgets"
+  ;;
+*)
+  echo "usage: desktop-widgets save | restore [--if-changed]" >&2
+  exit 1
+  ;;
+esac
