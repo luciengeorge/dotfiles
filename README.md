@@ -83,7 +83,8 @@ No step stops the others. It ends with a summary: ✓ or ✗ per step, each ✗ 
 | `home/` | chezmoi source (`.chezmoiroot`) |
 | `home/dot_zshrc`, `home/dot_config/zsh/` | shell, aliases, secrets (template) |
 | `home/dot_claude/`, `home/dot_codex/`, `home/dot_config/opencode/` | agent config, skills, hooks |
-| `home/modify_dot_claude.json.tmpl`, `home/dot_codex/modify_private_config.toml` | merge managed MCP servers into app-owned files |
+| `app-settings/`, `home/.chezmoitemplates/claude-mcp-servers.json` | Cursor CLI and T3 Code settings, Claude MCP servers; merged into the apps' own files by `run_onchange_after_19-app-settings.sh.tmpl` |
+| `home/dot_codex/modify_private_config.toml` | merges managed MCP servers into Codex's config |
 | `home/.chezmoitemplates/` | shared templates (`op` secret helper, Codex config) |
 | `home/.chezmoiscripts/` | install scripts |
 | `Brewfile`, `packages/`, `skills/` | what gets installed |
@@ -92,7 +93,8 @@ No step stops the others. It ends with a summary: ✓ or ✗ per step, each ✗ 
 ## Day to day
 
 - Plain files are symlinked to this repo, so edits land here directly.
-- `private_` and template files are copies. After an app rewrites one (Claude `settings.json`, Warp `settings.toml`, T3 Code `~/.t3/userdata/*.json`), run `chezmoi re-add`.
+- `private_` and template files are copies. After an app rewrites one (Claude `settings.json`, Warp `settings.toml`), run `chezmoi re-add`.
+- Cursor CLI and T3 Code settings: only the keys in `app-settings/` are synced, and the next `chezmoi apply` after editing one merges it into the app's file. Logins, history and new app defaults stay out of the repo, so chezmoi doesn't ask about these files. To keep a setting changed in the app, copy it into `app-settings/`.
 - New secret: add a field to the `dotfiles` 1Password item, reference it with `{{ includeTemplate "op" (dict "ctx" . "field" "NAME") }}`.
 - T3 Code threads (plus the Claude and Codex sessions they resume) aren't in this repo. Move them with `t3-backup` on the old Mac, then `t3-backup restore` on the new one with T3 quit. Archives go to iCloud Drive `Backups/t3`; the newest 3 are kept.
 - macOS settings (appearance, keyboard, trackpad, hot corners, Dock, Finder) live in `home/.chezmoiscripts/run_onchange_after_17-macos-defaults.sh`. Editing it reapplies on the next `chezmoi apply`. Find a setting's key with `defaults read <domain>` before and after changing it in System Settings.

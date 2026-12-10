@@ -1,6 +1,3 @@
-#!/bin/sh
-# Merges managed MCP servers into ~/.claude.json, leaving everything else Claude writes untouched.
-managed=$(cat <<'JSON'
 {
   "linear": {
     "type": "http",
@@ -127,8 +124,3 @@ managed=$(cat <<'JSON'
     "env": {}
   }
 }
-JSON
-)
-input=$(cat)
-[ -n "$input" ] || input='{}'
-printf '%s' "$input" | jq --argjson managed "$managed" '.mcpServers = ((.mcpServers // {}) + $managed)'
