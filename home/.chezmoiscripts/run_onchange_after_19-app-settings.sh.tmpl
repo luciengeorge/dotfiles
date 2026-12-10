@@ -1,0 +1,39 @@
+#!/bin/bash
+# shellcheck disable=SC2016 # jq filters are single-quoted on purpose
+# Merges the settings kept in this repo into each app's own file. What the app adds itself (logins, new defaults,
+# history) is left alone, so chezmoi doesn't ask about these files on every apply.
+# Settings hashes, so editing one reruns this: {{ range list "cursor-cli-config.json" "t3-settings.json" "t3-client-settings.json" }}{{ include (joinPath $.chezmoi.workingTree "app-settings" .) | sha256sum | trunc 12 }} {{ end }}
+set -uo pipefail
+# shellcheck source=/dev/null
+. "$CHEZMOI_WORKING_TREE/lib/install-status.sh"
+step "App settings"
+settings=$CHEZMOI_WORKING_TREE/app-settings
+failed=()
+
+# merge <file> <jq filter> <json>: the filter gets the json as $s
+merge() {
+  local tmp
+  tmp=$(mktemp)
+  if mkdir -p "$(dirname "$1")" &&
+    { if [[ -s $1 ]]; then cat "$1"; else echo '{}'; fi; } | jq --argjson s "$3" "$2" >"$tmp"; then
+    mv "$tmp" "$1"
+  else
+    rm -f "$tmp"
+    failed+=("${1#"$HOME"/}")
+  fi
+}
+
+merge ~/.cursor/cli-config.json '. * $s' "$(cat "$settings/cursor-cli-config.json")"
+merge ~/.t3/userdata/settings.json '. * $s' "$(cat "$settings/t3-settings.json")"
+merge ~/.t3/userdata/client-settings.json '. * $s' "$(cat "$settings/t3-client-settings.json")"
+merge ~/.claude.json '.mcpServers = ((.mcpServers // {}) + $s)' "$(
+  cat <<'JSON'
+{{ template "claude-mcp-servers.json" . }}
+JSON
+)"
+
+if ((${#failed[@]})); then
+  fail "couldn't update ${failed[*]}" "bash $CHEZMOI_SOURCE_DIR/$CHEZMOI_SOURCE_FILE"
+else
+  ok
+fi

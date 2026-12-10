@@ -1,0 +1,27 @@
+{
+  "autoAcceptWebSearch": false,
+  "display": {
+    "mode": "zen",
+    "showLineNumbers": true,
+    "showStatusIndicators": false,
+    "showStatusLineRunningTime": false,
+    "showThinkingBlocks": false
+  },
+  "editor": {
+    "vimMode": false
+  },
+  "hints": true,
+  "modelSlashCommands": true,
+  "network": {
+    "useHttp1ForAgent": false
+  },
+  "notifications": true,
+  "permissions": {
+    "allow": [
+      "Shell(ls)"
+    ],
+    "deny": []
+  },
+  "rewind": true,
+  "steering": true
+}
