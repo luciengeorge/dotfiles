@@ -1,10 +1,8 @@
 #!/bin/bash
 # Runs on every apply; desktop-widgets only touches the desktop when the copy saved in 1Password changed.
 set -uo pipefail
-{{- if not .secrets }}
-exit 0
-{{- end }}
-[[ -n ${CI:-} ]] && exit 0
+secrets={{ .secrets }}
+[[ $secrets == true && -z ${CI:-} ]] || exit 0
 
 # shellcheck source=/dev/null
 . "$CHEZMOI_WORKING_TREE/lib/install-status.sh"
