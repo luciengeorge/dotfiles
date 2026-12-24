@@ -2,7 +2,7 @@
 
 Templates and a setup prompt for rebuilding my Grok Bot fleet on a new account.
 
-Last updated: 9 Dec 2026.
+Last updated: 24 Dec 2026.
 
 The full version, with personal context for each bot, is private: [Grok Bot fleet: new account setup (Nov 2026)](https://app.notion.com/p/421c39f3f25381ea80b3daac1f179bb8) (Notion, needs my login). This folder only has the parts that are safe to keep in a public repo.
 
@@ -12,7 +12,10 @@ The full version, with personal context for each bot, is private: [Grok Bot flee
 
 Import order is top to bottom. Chief of Staff goes first.
 
-The links below haven't changed since 23 Nov 2026. On 4 Dec 2026 each template was refreshed in place as a new version, so the same link always imports the latest setup.
+The links below haven't changed since 23 Nov 2026. Templates are refreshed in place as new versions, so the same link always imports the latest setup.
+
+- 4 Dec 2026: each template was refreshed.
+- 24 Dec 2026: all 11 active publishable templates were refreshed, and every template URL stayed the same. Chief of Staff (v3), Engineering Lead (v4), QA Engineer (v3), PR Reviewer (v3), Arthur / Product CEO (v3), Alfred / Product CEO (v3), LaunchLoop Growth / Growth Lead (v3), LaunchLoop SEO / SEO & AEO Lead (v3), Freelance Manager (v3), Interview Coach (v3) and London Rental Scout (v3). Retired bots (Job Scout) were not refreshed. Bots without a public template are documented on the private Notion page.
 
 | Bot | Template name | Link | Getting-started skill | What it does |
 | --- | --- | --- | --- | --- |
@@ -22,7 +25,7 @@ The links below haven't changed since 23 Nov 2026. On 4 Dec 2026 each template w
 | PR Reviewer | PR Reviewer | https://x.ai/bot/RYq3U1XoBC8xx7oGR_Fus | yes | Senior code reviewer: reads pull requests and gives a clear verdict with cited findings; never posts on GitHub unless asked. |
 | Arthur | Product CEO | https://x.ai/bot/lNyIhdQzjnUUGuhSsHhT6 | yes | Product CEO bot for one small online product: sets priorities, coordinates growth, SEO, engineering and QA bots, merges QA-approved changes, tracks real outcomes. |
 | Alfred | Alfred (Product CEO) | https://x.ai/bot/n_D8cbiO4zd_7V5xw1ZdW | yes | Product CEO bot for one small product, distribution first: assigns work to growth, SEO and engineering bots, merges QA-approved PRs, tracks real outcomes. |
-| LaunchLoop Growth | Growth Lead | https://x.ai/bot/1UQnkL33roIApj7S5qPnU | no | Growth lead for an indie product: drafts build-in-public X posts for approval, works through launch directories, handles email and monetisation experiments. Reports to the product CEO bot. |
+| LaunchLoop Growth | Growth Lead | https://x.ai/bot/1UQnkL33roIApj7S5qPnU | yes | Growth lead for an indie product: drafts build-in-public X posts for approval, works through launch directories, handles email and monetisation experiments. Reports to the product CEO bot. |
 | LaunchLoop SEO | SEO & AEO Lead | https://x.ai/bot/MTPSCwD3fGaeqH8EpGP3E | yes | Search and AI-discovery lead: improves SEO and AEO, tracks indexing and keyword opportunities, ships fixes as branch PRs for review. |
 | Job Scout | Job Scout | https://x.ai/bot/qVSsH-Tv8KiXQvOLIxe3A | no | Job search assistant for a senior engineer: daily careers-page watch, screening against criteria, drafting applications for approval. |
 | Freelance Manager | Freelance Manager | https://x.ai/bot/mdXk7U6BHD3gs2P0hILUy | no | Runs a freelance side business: platform profiles, lead scoring, proposals in the owner's voice, pricing and a pipeline tracker. Nothing goes out without approval. |
@@ -40,22 +43,25 @@ Not moved: the archived LaunchLoop Newsletter and Revenue bots. Bots added after
 2. Paste [setup-prompt.md](setup-prompt.md) into its first chat, then the bot's private context from the Notion page.
 3. Reconnect each bot's connectors in its settings. Sign-ins, 2FA and OAuth are done by hand.
 4. Import the rest in the order above. Link Engineering Lead, QA Engineer and PR Reviewer as one team.
-5. For bots with no getting-started skill (Freelance Manager, LaunchLoop Growth, Job Scout, Interview Coach inbox watch), follow the first-run steps on the Notion page, then ask the bot to save its own getting-started skill.
+5. For bots with no getting-started skill (Freelance Manager, Job Scout, Interview Coach inbox watch), follow the first-run steps on the Notion page, then ask the bot to save its own getting-started skill.
 6. Confirm or recreate each routine. When a routine exists on the new account, pause the matching one on the old account straight away so nothing runs twice.
 7. Keep old bots with live events running until those events are done.
 8. Recreate any one-off watches or reminders that are still running (listed on the Notion page with their end dates), and skip any whose end date has passed.
 
 ## Routines (schedules, UK time unless noted)
 
+**All fleet routines (68 of 68, across all bots) were paused on 24 Dec 2026.** LaunchLoop was wound down on 23 Dec 2026. The table lists each routine as configured, so it can be recreated or resumed later.
+
 | Bot | Routine |
 | --- | --- |
-| Chief of Staff | Pre-call brief hourly on weekdays; usage guard every 3 hours; Monday brief; fleet review Fridays 16:47 |
+| Chief of Staff | Fleet review Fridays; Monday brief; pre-call brief weekday mornings; usage limit guard weekday afternoons; loose-ends check Thursdays |
 | Engineering Lead | Team check-in weekdays at :48 past the hour, 09:48 to 17:48 (paused on the old account) |
 | Arthur | Morning run weekdays ~09:15 Paris; decisions list weekdays ~10:00 Paris; end-of-day check weekdays ~18:45 Paris; weekly update Mondays 10:10 Paris; Sentry bug watch (event trigger) |
 | Alfred | Morning run weekdays 08:30; end-of-day check weekdays 17:30 |
+| LaunchLoop Growth | X monitor digest weekday mornings |
 | LaunchLoop SEO | Weekly SEO report Mondays ~09:00 Paris; PR-merged trigger to draft one post per new article |
 | Job Scout | Job watch weekdays 08:57 |
 | Freelance Manager | Lead check daily ~18:00 |
 | London Rental Scout | Rental watch daily ~09:00 |
 | Interview Coach, inbox watch | Inbox watch weekdays ~09:00 and ~17:00, until the process ends |
-| QA Engineer, PR Reviewer, Interview Coach prep page, LaunchLoop Growth | No standing routines |
+| QA Engineer, PR Reviewer, Interview Coach prep page | No standing routines |
