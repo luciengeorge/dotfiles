@@ -2,7 +2,7 @@
 
 Paste this into each new bot's first chat, then paste that bot's private context from the Notion page linked in [README.md](README.md). Personal details (family, homes, work, money, contacts) are only on the Notion page.
 
-Last updated: 9 Dec 2026.
+Last updated: 24 Dec 2026.
 
 ---
 
