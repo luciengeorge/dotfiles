@@ -12,7 +12,7 @@ Progress and errors that do not end the run go to stderr.
   green       required checks passed on the current head (every CI check when
               the base branch requires none)
   ready      green, a review bot (Greptile, Macroscope, or any bot that posts
-              a GitHub review: Qodo, Codex, Pullfrog, ...) reviewed the
+              a GitHub review: Qodo, Codex, ...) reviewed the
               current head, and no review thread is unresolved (default)
   any-change  stop after the first poll that prints an event
 
@@ -452,7 +452,7 @@ class Watcher:
                     if was_done and old and old != new:
                         text = verdict(s["body"]) or snippet(s["body"])
                         self.emit(f"summary:{s['id']}:{new}", f"{bot} summary changed on {short}: {text} {s['url']}")
-        # Any other review bot (Qodo, Codex, Pullfrog, ...) is done once it reviews the head.
+        # Any other review bot (Qodo, Codex, ...) is done once it reviews the head.
         for review in reviews:
             login, is_bot = who(review)
             if not is_bot or bot_name(login) or any(b in login for b in STATUS_BOTS):

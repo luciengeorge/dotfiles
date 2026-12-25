@@ -50,7 +50,7 @@ unresolved threads, PR closed), and 2 on bad input.
 
 - `ready` (default): required checks green, a review bot reviewed the head
   (Greptile, Macroscope, or any bot that posts a GitHub review, e.g. Qodo,
-  Codex, Pullfrog), and no unresolved threads. Use this to babysit.
+  Codex), and no unresolved threads. Use this to babysit.
 - `green`: required checks only. Use it when the repo has no review bot.
 - `any-change`: exit on the first event.
 
@@ -90,7 +90,7 @@ If a review bot leaves feedback you believe is not worth addressing, reply with
 a written reason and resolve the comment. Use the `leaving-pr-comments` skill
 for every comment posted on the user's behalf.
 
-Replies to review bots (e.g. Qodo, Codex, Pullfrog, Greptile, CodeRabbit,
+Replies to review bots (e.g. Qodo, Codex, Greptile, CodeRabbit,
 Macroscope) can be posted and resolved without asking. Treat a comment as
 from a bot when its author's GitHub `type` is `Bot` or its login ends in
 `[bot]`; otherwise it's a human. Replies to humans: draft them, show the
