@@ -78,9 +78,6 @@ args = ["{{ .chezmoi.homeDir }}/src/fyxerai/fyxer-vault/mcp/src/index.ts"]
 [mcp_servers.fyxer-vault.env]
 VAULT_URL = "http://localhost:3001"
 
-[mcp_servers.paper]
-url = "http://127.0.0.1:29979/mcp"
-
 [mcp_servers.recall]
 url = "https://eu-central-1.recall.ai/mcp"
 
