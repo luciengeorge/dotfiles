@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lighthouse"
+  short_description: "Measure and improve mobile and desktop performance"
+  default_prompt: "Use $lighthouse to improve this app’s production performance while preserving the UI and interactions."
